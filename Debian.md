@@ -1,6 +1,4 @@
-## Debian Workstation Setup Notes
-
-### User Setup
+# User Setup
 
 During desktop setup, specify a `root` user password.
 
@@ -23,7 +21,7 @@ Download and install dotfiles, and all dev environment dependencies:
 systemctl reboot
 ```
 
-### Maintenance
+# Maintenance
 
 Some packages have to be manually updated outside of package managers like, `apt`. To update them run:
 
