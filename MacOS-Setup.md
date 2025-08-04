@@ -1,16 +1,14 @@
-## `MacOS` Workstation Setup Notes:
-
-### User Setup
+# User Setup
 
 NOTE: Will need Administrator privileges to use `root` permission
 
-#### App Store
+## App Store
 
 Sign into the App Store using personal Apple account - since I'll need to be authenticated for `brew bundle` to download MAS apps
 
-#### Download and Install Dotfiles
+## Download and Install Dotfiles
 
-##### Process Notes
+### Process Notes
 
 - Installs `chezmoi` binary
 - Clones dotfiles into `~/.local/share/chezmoi`
@@ -26,7 +24,7 @@ Sign into the App Store using personal Apple account - since I'll need to be aut
 - Reads source state, target state, and begins applying changes to target
 - After `apply` completes, runs the `apply.post` hook which removes the `chezmoi` binary installed into `/usr/local/bin` (MacOS only)
 
-##### Command
+### Command
 
 ```zsh
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
@@ -39,33 +37,33 @@ NOTE: I stopped using Codeberg to host my dotfiles because of this issue, where 
 https://codeberg.org/Codeberg/Community/issues/1474
 https://codeberg.org/forgejo/forgejo/issues/1946
 
-#### `iterm2` Configuration
+## `iterm2` Configuration
 
 Open `iterm2`, open Settings > General > Settings and under `External settings`, load settings from configuration path (Ex., /Users/drew/.config/iterm2) and reload.
 
-#### `strawberry` Music Player
+## `strawberry` Music Player
 
 Install MacOS Distribution: https://www.patreon.com/c/jonaskvinge/posts
 
-#### `age` encryption
+## `age` encryption
 
 ```bash
 age-keygen -o $HOME/key.txt
 # copy public key, and add it as an entry to `recipients` key in ~/.local/share/chezmoi/.chezmoi.toml.tmpl
 ```
 
-#### `rcmd` Configuration
+## `rcmd` Configuration
 
 Open `rcmd` in menu bar and navigate to Settings > Import JSON > `~/.config/rcmd/settings.json`
 
-#### `XCode` Configuration
+## `XCode` Configuration
 
 Open `XCode` and:
 
 - Accept Terms
 - Install tooling for MacOS and iOS
 
-#### `mongodb` Configuration:
+## `mongodb` Configuration:
 
 Optionally:
 
@@ -73,7 +71,7 @@ Optionally:
 brew services start mongodb/brew/mongodb-community
 ```
 
-#### `apache` Configuration
+## `apache` Configuration
 
 ```bash
 brew install httpd
@@ -89,7 +87,7 @@ apachectl start
 apachectl stop
 ```
 
-#### `PHP` Configuration
+# `PHP` Configuration
 
 ```bash
 brew services start php
