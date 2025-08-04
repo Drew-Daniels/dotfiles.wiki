@@ -118,3 +118,14 @@ Edit this line:
     DirectoryIndex index.php index.html
 </IfModule>
 ```
+
+# `gdb` configuration
+
+https://sourceware.org/gdb/wiki/PermissionsDarwin
+
+Required to use `gdb` on MacOS:
+
+```bash
+curl -L https://raw.githubusercontent.com/conda-forge/gdb-feedstock/refs/heads/main/recipe/macos-codesign/macos-setup-codesign.sh | zsh
+```
+
