@@ -16,6 +16,12 @@ nix-update
 nix-switch
 ```
 
+# Reboot
+
+```console
+systemctl reboot
+```
+
 # Garbage Collection
 
 Remove all generations but the current one with:
@@ -29,4 +35,3 @@ Remove all user-specific generations (i.e., `home-manager` profiles)
 ```console
 nix-collect-garbage -d
 ```
-
