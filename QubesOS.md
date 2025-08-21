@@ -90,26 +90,26 @@ Install `chezmoi`, but do not initialize dotfiles within the template. This will
 version=$(curl -sL https://api.github.com/repos/twpayne/chezmoi/releases/latest | jq '.tag_name' | sed 's/"//g' | cut -d 'v' -f2)
 # Download .rpm pkg, the checksum file, checksum file signature, and public signing key:
 curl --silent --location --remote-name-all \
-"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_linux_x86_64.rpm" \
-"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt" \
-"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt.sig" \
-"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_cosign.pub"
+  "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_linux_x86_64.rpm" \
+  "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt" \
+  "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt.sig" \
+  "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_cosign.pub"
 
 # verify the signature on the checksums file is valid
 cosign_verification_status=$(cosign verify-blob --key=chezmoi_cosign.pub --signature="chezmoi_${version}_checksums.txt.sig" "chezmoi_${version}_checksums.txt")
 
 if [ "$cosign_verification_status" -eq 1 ]; then
-echo "Signatures on Chemzoi checksums file is invalid"
-exit 1
+  echo "Signatures on Chemzoi checksums file is invalid"
+  exit 1
 fi
 
 # verify the checksum matches
 if sha256sum --check "chezmoi_${version}_checksums.txt" --ignore-missing --status; then
-sudo dnf install -y "./chezmoi_${version}_linux_x86_64.rpm"
-echo "Installed chezmoi"
+  sudo dnf install -y "./chezmoi_${version}_linux_x86_64.rpm"
+  echo "Installed chezmoi"
 else
-echo "Encountered an error "
-exit 1
+  echo "Encountered an error "
+  exit 1
 fi
 ```
 
