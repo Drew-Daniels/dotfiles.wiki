@@ -164,45 +164,103 @@ sudo dnf copr enable awood/bat-extras
 sudo dnf install bat-extras
 ```
 
-### `luarocks`
-
-```bash
-version="3.11.1"
-wget https://luarocks.org/releases/luarocks-${version}.tar.gz
-tar zxpf luarocks-${version}.tar.gz
-cd "luarocks-${version}" || exit
-./configure
-make
-sudo make install
-sudo luarocks install luasocket
-cd ~ || exit
-```
-
-### `luarocks`
+### `cmus`
 
 ```bash
 
 ```
 
-### `luarocks`
+### `cmusfm`
 
 ```bash
 
 ```
 
-### `luarocks`
+### `mullvad`
 
 ```bash
 
 ```
 
-### `luarocks`
+### `signal-desktop`
 
 ```bash
 
 ```
 
-### `luarocks`
+### `electrum-ltc`
+
+```bash
+
+```
+
+### `protonmail`
+
+```bash
+
+```
+
+### `protonmail-bridge`
+
+```bash
+
+```
+
+### `terraform-ls`
+
+```bash
+
+```
+
+### `typos-lsp`
+
+```bash
+
+```
+
+### `marksman`
+
+```bash
+
+```
+
+### `lua-language-server`
+
+```bash
+
+```
+
+### `tflint`
+
+```bash
+
+```
+
+### `clojure-lsp`
+
+```bash
+
+```
+
+### `obsidian`
+
+```bash
+
+```
+
+### `stylua`
+
+```bash
+
+```
+
+### `phpactor`
+
+```bash
+
+```
+
+### `monero`
 
 ```bash
 
