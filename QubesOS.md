@@ -55,19 +55,19 @@ In `fedora-42-xfce-clone-1`, start a shell and:
 
 Upgrade
 
-```console
+```bash
 sudo dnf upgrade
 ```
 
 Install Fedora packages through updates proxy:
 
-```console
+```bash
 sudo dnf install -y strawberry jq rustup git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks jetbrains-mono-fonts-all neovim tmux alacritty ImageMagick zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
 ```
 
 Install Fedora COPR packages through updates proxy:
 
-```console
+```bash
 sudo dnf copr enable jdxcode/mise
 sudo dnf install -y mise
 sudo dnf copr enable lihaohong/yazi
@@ -76,7 +76,7 @@ sudo dnf install -y yazi
 
 ### `cosign`
 
-```console
+```bash
 LATEST_VERSION=$(curl https://api.github.com/repos/sigstore/cosign/releases/latest | grep tag_name | cut -d : -f2 | tr -d "v\", ")
 curl -O -L "https://github.com/sigstore/cosign/releases/latest/download/cosign-${LATEST_VERSION}-1.x86_64.rpm"
 sudo rpm -ivh cosign-"${LATEST_VERSION}"-1.x86_64.rpm
@@ -86,36 +86,36 @@ sudo rpm -ivh cosign-"${LATEST_VERSION}"-1.x86_64.rpm
 
 Install `chezmoi`, but do not initialize dotfiles within the template. This will be done within the `personal` AppVM.
 
-```console
-  version=$(curl -sL https://api.github.com/repos/twpayne/chezmoi/releases/latest | jq '.tag_name' | sed 's/"//g' | cut -d 'v' -f2)
-  # Download .rpm pkg, the checksum file, checksum file signature, and public signing key:
-  curl --silent --location --remote-name-all \
-    "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_linux_x86_64.rpm" \
-    "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt" \
-    "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt.sig" \
-    "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_cosign.pub"
+```bash
+version=$(curl -sL https://api.github.com/repos/twpayne/chezmoi/releases/latest | jq '.tag_name' | sed 's/"//g' | cut -d 'v' -f2)
+# Download .rpm pkg, the checksum file, checksum file signature, and public signing key:
+curl --silent --location --remote-name-all \
+"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_linux_x86_64.rpm" \
+"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt" \
+"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_${version}_checksums.txt.sig" \
+"https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_cosign.pub"
 
-  # verify the signature on the checksums file is valid
-  cosign_verification_status=$(cosign verify-blob --key=chezmoi_cosign.pub --signature="chezmoi_${version}_checksums.txt.sig" "chezmoi_${version}_checksums.txt")
+# verify the signature on the checksums file is valid
+cosign_verification_status=$(cosign verify-blob --key=chezmoi_cosign.pub --signature="chezmoi_${version}_checksums.txt.sig" "chezmoi_${version}_checksums.txt")
 
-  if [ "$cosign_verification_status" -eq 1 ]; then
-    echo "Signatures on Chemzoi checksums file is invalid"
-    exit 1
-  fi
+if [ "$cosign_verification_status" -eq 1 ]; then
+echo "Signatures on Chemzoi checksums file is invalid"
+exit 1
+fi
 
-  # verify the checksum matches
-  if sha256sum --check "chezmoi_${version}_checksums.txt" --ignore-missing --status; then
-    sudo dnf install -y "./chezmoi_${version}_linux_x86_64.rpm"
-    echo "Installed chezmoi"
-  else
-    echo "Encountered an error "
-    exit 1
-  fi
+# verify the checksum matches
+if sha256sum --check "chezmoi_${version}_checksums.txt" --ignore-missing --status; then
+sudo dnf install -y "./chezmoi_${version}_linux_x86_64.rpm"
+echo "Installed chezmoi"
+else
+echo "Encountered an error "
+exit 1
+fi
 ```
 
 ### `mise`-managed runtimes
 
-```console
+```bash
 mise install python@3.12.10 node@22.17.1 golang@1.24.4 deno@1.45.2 java@21 usage@0.3.0 ruby@3.3.4
 ```
 
@@ -125,13 +125,13 @@ https://docs.docker.com/engine/install/fedora/#set-up-the-repository
 
 Set up repository:
 
-```console
+```bash
 sudo dnf-3 config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
 ```
 
 Install latest version, and verify fingerprint matches: `060A 61C5 1B55 8A7F 742B 77AA C52F EB6B 621E 9F35`
 
-```console
+```bash
 sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
@@ -139,19 +139,19 @@ Start Docker Engine (this way this automatically starts in the AppVMs based on t
 
 https://forum.qubes-os.org/t/docker-qube/19763/3
 
-```console
+```bash
 sudo systemctl enable --now docker
 ```
 
 Verify it works:
 
-```console
+```bash
 sudo docker run hello-world
 ```
 
 ### `dbeaver-ce`
 
-```console
+```bash
 curl -LO 'https://dbeaver.io/files/dbeaver-ce-latest-stable.x86_64.rpm'
 dnf install -y './dbeaver-ce-latest-stable.x86_64.rpm'
 rm 'dbeaver-ce-latest-stable.x86_64.rpm'
@@ -159,11 +159,55 @@ rm 'dbeaver-ce-latest-stable.x86_64.rpm'
 
 ### `bat-extras`:
 
-```console
+```bash
 pkg="bat-extras"
 cd ~/projects || exit
 git clone https://github.com/eth-p/$pkg.git ~/projects/bat-extras
 cd $pkg || exit
 ./build.sh --install
 cd ~ || exit
+```
+
+### `luarocks`
+
+```bash
+version="3.11.1"
+wget https://luarocks.org/releases/luarocks-${version}.tar.gz
+tar zxpf luarocks-${version}.tar.gz
+cd "luarocks-${version}" || exit
+./configure
+make
+sudo make install
+sudo luarocks install luasocket
+cd ~ || exit
+```
+
+### `luarocks`
+
+```bash
+
+```
+
+### `luarocks`
+
+```bash
+
+```
+
+### `luarocks`
+
+```bash
+
+```
+
+### `luarocks`
+
+```bash
+
+```
+
+### `luarocks`
+
+```bash
+
 ```
