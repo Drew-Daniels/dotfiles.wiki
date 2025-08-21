@@ -378,7 +378,7 @@ sudo mv phpactor.phar /usr/local/bin/phpactor
 ### `starship`
 
 ```bash
-cargo install starship --locked
+curl -sS https://starship.rs/install.sh | sh
 ```
 
 ### `jless`
