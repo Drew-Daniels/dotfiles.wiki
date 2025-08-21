@@ -21,7 +21,7 @@ qvm-template install fedora-42-xfce
   - https://www.qubes-os.org/doc/how-to-install-software/#using-direct-networking
   - Set the `personal` qube to use this as it's TemplateVM (instead of `fedora-42-xfce`, or `fedora-41-xfce`)
 - `Qube Manager > fedora-42-xfce-clone-1 > Settings > Basic > Disk Storage > Private storage max size`
-  - Adjust this from default (2GB) to 5GB
+  - Adjust this from default (2GB) to 20GB
 
 #### `whonix-X-workstation`-derived qubes
 
