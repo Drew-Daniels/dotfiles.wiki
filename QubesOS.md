@@ -424,6 +424,7 @@ pkg="mergiraf_x86_64-unknown-linux-gnu.tar.gz"
 curl -LO "https://codeberg.org/mergiraf/mergiraf/releases/download/v${version}/${pkg}"
 tar -xzf "${pkg}"
 sudo mv mergiraf /usr/local/bin/mergiraf
+rm "${pkg}"
 ```
 
 ### `monero`
