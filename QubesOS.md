@@ -278,6 +278,8 @@ sudo mv marksman-linux-x64 /usr/local/bin/marksman
 
 ### `lua-language-server`
 
+TODO: Figure out why binary isn't able to find dependencies
+
 ```bash
 latest=$(get_latest_gh_release_tag "LuaLS" "lua-language-server")
 base_url="https://github.com/LuaLS/lua-language-server/releases/download/${latest}"
