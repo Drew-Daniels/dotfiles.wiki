@@ -377,16 +377,8 @@ sudo mv phpactor.phar /usr/local/bin/phpactor
 
 ### `starship`
 
-Inspect script before running:
-
 ```bash
-curl -L https://starship.rs/install.sh
-```
-
-Run:
-
-```bash
-curl -sS https://starship.rs/install.sh | sh
+cargo install starship --locked
 ```
 
 ### `monero`
