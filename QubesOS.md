@@ -220,13 +220,19 @@ sudo dnf install signal-desktop
 ### `protonmail`
 
 ```bash
-
+version="1.9.0"
+pkg="protonmail-desktop-beta.rpm"
+curl -slo "https://proton.me/download/mail/linux/${version}/${pkg}"
+sudo dnf install -y "./$pkg"
 ```
 
 ### `protonmail-bridge`
 
 ```bash
-
+version="3.21.2-1"
+pkg="protonmail-bridge-${version}.x86_64.rpm"
+curl -sLO "https://proton.me/download/bridge/$pkg"
+sudo dnf install -y "./$pkg"
 ```
 
 ### `terraform-ls`
@@ -244,43 +250,109 @@ sudo dnf install signal-desktop
 ### `marksman`
 
 ```bash
-
+latest=$(get_latest_gh_release_tag "artempyanykh" "marksman")
+curl -LO "https://github.com/artempyanykh/marksman/releases/download/${latest}/marksman-linux-x64"
+chmod +x marksman-linux-x64
+sudo mv marksman-linux-x64 /usr/local/bin/marksman
 ```
 
 ### `lua-language-server`
 
 ```bash
-
+latest=$(get_latest_gh_release_tag "LuaLS" "lua-language-server")
+base_url="https://github.com/LuaLS/lua-language-server/releases/download/${latest}"
+tgz="lua-language-server-${latest}-linux-x64.tar.gz"
+curl -LO "$base_url/$tgz"
+mkdir extracted
+tar -xzf "$tgz" -C extracted
+sudo cp ./extracted/bin/lua-language-server /usr/local/bin/
+rm -rf "$tgz" extracted
 ```
 
 ### `tflint`
 
 ```bash
+latest=$(get_latest_gh_release_tag "terraform-linters" "tflint")
+base_url="https://github.com/terraform-linters/tflint/releases/download/${latest}"
+zip="tflint_linux_amd64.zip"
+checksums="checksums.txt"
+pem="checksums.txt.pem"
+sig="checksums.txt.keyless.sig"
 
+curl -L --remote-name-all \
+  "$base_url/$zip" \
+  "$base_url/$checksums" \
+  "$base_url/$pem" \
+  "$base_url/$sig"
+
+if cosign verify-blob --certificate=checksums.txt.pem --signature=checksums.txt.keyless.sig --certificate-identity-regexp="^https://github.com/terraform-linters/tflint" --certificate-oidc-issuer=https://token.actions.githubusercontent.com checksums.txt; then
+  if sha256sum --ignore-missing -c checksums.txt; then
+    unzip "$zip"
+    sudo cp tflint /usr/local/bin/
+    rm "$zip" "$checksums" "$pem" "$sig" tflint
+  else
+    echo "Checksum verification failed for tflint"
+    exit 1
+  fi
+else
+  echo "Signature verification failed for tflint"
+  exit 1
+fi
 ```
 
 ### `clojure-lsp`
 
 ```bash
+latest=$(get_latest_gh_release_tag "clojure-lsp" "clojure-lsp")
+base_url="https://github.com/clojure-lsp/clojure-lsp/releases/download/${latest}"
+zip="clojure-lsp-native-linux-amd64.zip"
+sha="clojure-lsp-native-linux-amd64.zip.sha256"
 
+curl -L --remote-name-all \
+  "$base_url/$zip" \
+  "$base_url/$sha"
+
+download_sha=$(sha256sum "$zip" | cut -d ' ' -f1)
+verified_sha=$(cat "$sha")
+
+if [ "$download_sha" = "$verified_sha" ]; then
+  unzip "$zip"
+  sudo cp clojure-lsp /usr/local/bin/
+  rm "$zip" "$sha" clojure-lsp
+else
+  echo "Could not verify clojure-lsp download SHA"
+  exit 1
+fi
 ```
 
 ### `obsidian`
 
 ```bash
-
+version="1.9.10"
+pkg="obsidian_${version}_amd64.AppImage"
+# TODO: Download latest release
+# NOTE: When initially syncing vaults, may need to rm -rf ~/vaults/<vault-name> so Obsidian can create a new <vault-name> folder in ~/vaults
+curl -LO "https://github.com/obsidianmd/obsidian-releases/releases/download/${version}/$pkg"
+chmod +x "./$pkg"
+sudo mv "$pkg" /usr/local/bin/obsidian
 ```
 
 ### `stylua`
 
 ```bash
-
+version="2.1.0"
+pkg="stylua-linux-x86_64.zip"
+curl -sLO "https://github.com/JohnnyMorganz/StyLua/releases/download/v${version}/${pkg}"
+unzip "$pkg"
+sudo mv stylua /usr/local/bin/stylua
 ```
 
 ### `phpactor`
 
 ```bash
-
+curl -LO "https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar"
+chmod a+x phpactor.phar
+sudo mv phpactor.phar /usr/local/bin/phpactor
 ```
 
 ### `monero`
