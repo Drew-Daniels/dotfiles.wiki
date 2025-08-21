@@ -50,3 +50,33 @@ In `fedora-42-xfce-clone-1`, start a shell and:
 - Grant the `fedora-42-xfce-clone-1` TemplateVM network access through `sys-firewall` VM
 - Install all other software that I expect to use in `personal` AppVM
 - Disable network access from the template VM again
+
+### Docker
+
+https://docs.docker.com/engine/install/fedora/#set-up-the-repository
+
+Set up repository:
+
+```console
+sudo dnf-3 config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+```
+
+Install latest version, and verify fingerprint matches: `060A 61C5 1B55 8A7F 742B 77AA C52F EB6B 621E 9F35`
+
+```console
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Start Docker Engine (this way this automatically starts in the AppVMs based on this template):
+
+https://forum.qubes-os.org/t/docker-qube/19763/3
+
+```console
+sudo systemctl enable --now docker
+```
+
+Verify it works:
+
+```console
+sudo docker run hello-world
+```
