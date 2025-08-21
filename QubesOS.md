@@ -62,7 +62,7 @@ sudo dnf upgrade
 Install Fedora packages through updates proxy:
 
 ```bash
-sudo dnf install -y wget strawberry jq rustup git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks jetbrains-mono-fonts-all neovim tmux alacritty ImageMagick zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
+sudo dnf install -y wget automake strawberry jq rustup git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks jetbrains-mono-fonts-all neovim tmux alacritty ImageMagick zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
 ```
 
 Install Fedora COPR packages through updates proxy:
@@ -172,6 +172,8 @@ sudo make install
 
 ### `cmusfm`
 
+NOTE: Currently broken - `libcurl` library is not being found, even when `curl` is installed.
+
 ```bash
 # Clone
 git clone https://github.com/arkq/cmusfm.git ~/projects/cmusfm
@@ -189,7 +191,15 @@ make && make install
 ### `mullvad`
 
 ```bash
+# Add the Mullvad repository server to dnf
+sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
 
+# Fedora 40 and earlier
+# Add the Mullvad repository server to dnf
+sudo dnf config-manager --add-repo https://repository.mullvad.net/rpm/stable/mullvad.repo
+
+# Install the package
+sudo dnf install mullvad-vpn
 ```
 
 ### `signal-desktop`
