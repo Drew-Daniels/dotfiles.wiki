@@ -395,10 +395,16 @@ Build and install:
 cargo install jless --locked
 ```
 
-### `cargo_update`
+### `cargo-binstall`
 
 ```bash
-cargo install cargo_update --locked
+cargo install cargo-binstall --locked
+```
+
+### `cargo-update`
+
+```bash
+cargo install cargo-update --locked
 ```
 
 ### `mergiraf`
