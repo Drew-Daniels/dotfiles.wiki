@@ -42,7 +42,7 @@ Change `Copy keyboard shortcut` to `Ctrl+Win+C`
 
 Change `Paste keyboard shortcut` to `Ctrl+Win+V`
 
-## Software Installation
+## Software Installation (in Template Clone)
 
 In `fedora-42-xfce-clone-1`, start a shell and:
 
@@ -113,12 +113,6 @@ else
 fi
 ```
 
-### `mise`-managed runtimes
-
-```bash
-mise install python@3.12.10 node@22.17.1 golang@1.24.4 deno@1.45.2 java@21 usage@0.3.0 ruby@3.3.4
-```
-
 ### Docker
 
 https://docs.docker.com/engine/install/fedora/#set-up-the-repository
@@ -179,7 +173,17 @@ sudo make install
 ### `cmusfm`
 
 ```bash
-
+# Clone
+git clone https://github.com/arkq/cmusfm.git ~/projects/cmusfm
+cd ~/projects/cmusfm || exit
+# install dependencies
+sudo dnf install -y libcurl4-openssl-dev libnotify-dev
+# configure
+autoreconf --install
+mkdir build && cd build || exit
+../configure --enable-libnotify
+# build & install
+make && make install
 ```
 
 ### `mullvad`
@@ -270,4 +274,18 @@ sudo make install
 
 ```bash
 
+```
+
+## Software Installation (in `personal` AppVM)
+
+### `chezmoi`-managed dotfiles initialization
+
+```bash
+# TBD
+```
+
+### `mise`-managed runtimes
+
+```bash
+mise install
 ```
