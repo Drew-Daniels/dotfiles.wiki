@@ -190,6 +190,7 @@ make && make install
 
 ### `mullvad`
 
+TODO: Come back to this - first step is timing out
 ```bash
 # Add the Mullvad repository server to dnf
 sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
