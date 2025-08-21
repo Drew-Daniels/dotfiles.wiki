@@ -167,7 +167,13 @@ sudo dnf install bat-extras
 ### `cmus`
 
 ```bash
-
+version="2.10.0"
+pkg="v${version}.tar.gz"
+curl -LO "https://github.com/cmus/cmus/archive/refs/tags/${pkg}"
+tar zxpf "$pkg"
+cd "cmus-${version}" || exit
+./configure
+make install
 ```
 
 ### `cmusfm`
