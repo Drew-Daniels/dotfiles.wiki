@@ -383,16 +383,25 @@ cargo install starship --locked
 
 ### `jless`
 
-Install dependencies - see https://github.com/PaulJuliusMartinez/jless/issues/87#issuecomment-1733457653
+<!-- Install dependencies - see https://github.com/PaulJuliusMartinez/jless/issues/87#issuecomment-1733457653 -->
+<!---->
+<!-- ```bash -->
+<!-- sudo dnf install -y libxcb libxcb-devel rust-x11rb+dl-libxcb-devel xcb-util -->
+<!-- ``` -->
+<!---->
+<!-- Build and install: -->
+<!---->
+<!-- ```bash -->
+<!-- cargo install jless --locked -->
+<!-- ``` -->
 
 ```bash
-sudo dnf install -y libxcb libxcb-devel rust-x11rb+dl-libxcb-devel xcb-util
-```
-
-Build and install:
-
-```bash
-cargo install jless --locked
+version="0.9.0"
+pkg="jless-v${version}-x86_64-unknown-linux-gnu.zip"
+curl -LO "https://github.com/PaulJuliusMartinez/jless/releases/download/v${version}/${pkg}"
+unzip "$pkg"
+sudo mv jless /usr/local/bin/jless
+rm "$pkg"
 ```
 
 ### `cargo-binstall`
