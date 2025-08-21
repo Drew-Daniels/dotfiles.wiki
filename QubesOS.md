@@ -407,7 +407,7 @@ rm "$pkg"
 ### `cargo-binstall`
 
 ```bash
-cargo install cargo-binstall --locked
+curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
 ```
 
 ### `cargo-update`
@@ -419,7 +419,11 @@ cargo install cargo-update --locked
 ### `mergiraf`
 
 ```bash
-cargo install mergiraf --locked
+version="0.13.0"
+pkg="mergiraf_x86_64-unknown-linux-gnu.tar.gz"
+curl -LO "https://codeberg.org/mergiraf/mergiraf/releases/download/v${version}/${pkg}"
+tar -xzf "${pkg}"
+sudo mv mergiraf /usr/local/bin/mergiraf
 ```
 
 ### `monero`
