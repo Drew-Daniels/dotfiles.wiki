@@ -351,10 +351,10 @@ fi
 
 ```bash
 version="1.9.10"
-pkg="obsidian_${version}_amd64.AppImage"
+pkg="obsidian-${version}.AppImage"
 # TODO: Download latest release
 # NOTE: When initially syncing vaults, may need to rm -rf ~/vaults/<vault-name> so Obsidian can create a new <vault-name> folder in ~/vaults
-curl -LO "https://github.com/obsidianmd/obsidian-releases/releases/download/${version}/$pkg"
+curl -LO "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/$pkg"
 chmod +x "./$pkg"
 sudo mv "$pkg" /usr/local/bin/obsidian
 ```
@@ -367,6 +367,7 @@ pkg="stylua-linux-x86_64.zip"
 curl -sLO "https://github.com/JohnnyMorganz/StyLua/releases/download/v${version}/${pkg}"
 unzip "$pkg"
 sudo mv stylua /usr/local/bin/stylua
+rm "$pkg"
 ```
 
 ### `phpactor`
