@@ -191,6 +191,7 @@ make && make install
 ### `mullvad`
 
 TODO: Come back to this - first step is timing out
+
 ```bash
 # Add the Mullvad repository server to dnf
 sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
@@ -206,8 +207,8 @@ sudo dnf install mullvad-vpn
 ### `signal-desktop`
 
 ```bash
-dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/network:im:signal/Fedora_42/network:im:signal.repo
-dnf install signal-desktop
+sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/network:im:signal/Fedora_42/network:im:signal.repo
+sudo dnf install signal-desktop
 ```
 
 ### `electrum-ltc`
