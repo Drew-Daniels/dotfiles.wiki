@@ -219,6 +219,8 @@ sudo dnf install signal-desktop
 
 ### `protonmail`
 
+NOTE: This command may fail. May need to directly go to the site, download the file and move it into the TemplateVM.
+
 ```bash
 version="1.9.0"
 pkg="protonmail-desktop-beta.rpm"
