@@ -381,6 +381,24 @@ sudo mv phpactor.phar /usr/local/bin/phpactor
 cargo install starship --locked
 ```
 
+### `jless`
+
+```bash
+cargo install jless --locked
+```
+
+### `cargo_update`
+
+```bash
+cargo install cargo_update --locked
+```
+
+### `mergiraf`
+
+```bash
+cargo install mergiraf --locked
+```
+
 ### `monero`
 
 ```bash
