@@ -222,7 +222,7 @@ sudo dnf install signal-desktop
 ```bash
 version="1.9.0"
 pkg="protonmail-desktop-beta.rpm"
-curl -slo "https://proton.me/download/mail/linux/${version}/${pkg}"
+curl -sLO "https://proton.me/download/mail/linux/${version}/${pkg}"
 sudo dnf install -y "./$pkg"
 ```
 
