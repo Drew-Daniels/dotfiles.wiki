@@ -410,11 +410,11 @@ rm "$pkg"
 curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
 ```
 
-### `cargo-update`
-
-```bash
-cargo install cargo-update --locked
-```
+<!-- ### `cargo-update` -->
+<!---->
+<!-- ```bash -->
+<!-- cargo install cargo-update --locked -->
+<!-- ``` -->
 
 ### `mergiraf`
 
