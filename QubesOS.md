@@ -74,7 +74,17 @@ sudo dnf copr enable lihaohong/yazi
 sudo dnf install -y yazi
 ```
 
-### `cosign`
+### Non-Fedora Repository Software
+
+#### Helper Functions
+
+Provides definition for `get_latest_gh_release_tag` function:
+
+```bash
+source <(curl -s https://raw.githubusercontent.com/Drew-Daniels/dotfiles/refs/heads/main/utils.sh)
+```
+
+#### `cosign`
 
 ```bash
 LATEST_VERSION=$(curl https://api.github.com/repos/sigstore/cosign/releases/latest | grep tag_name | cut -d : -f2 | tr -d "v\", ")
