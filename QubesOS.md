@@ -153,19 +153,15 @@ sudo docker run hello-world
 
 ```bash
 curl -LO 'https://dbeaver.io/files/dbeaver-ce-latest-stable.x86_64.rpm'
-dnf install -y './dbeaver-ce-latest-stable.x86_64.rpm'
+sudo dnf install -y './dbeaver-ce-latest-stable.x86_64.rpm'
 rm 'dbeaver-ce-latest-stable.x86_64.rpm'
 ```
 
 ### `bat-extras`:
 
 ```bash
-pkg="bat-extras"
-cd ~/projects || exit
-git clone https://github.com/eth-p/$pkg.git ~/projects/bat-extras
-cd $pkg || exit
-./build.sh --install
-cd ~ || exit
+dnf copr enable awood/bat-extras
+sudo dnf install bat-extras
 ```
 
 ### `luarocks`
