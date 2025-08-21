@@ -12,7 +12,7 @@ qvm-template install fedora-42-xfce
 
 ### Configuration
 
-#### Non-Whonix qubes
+#### `fedora-X-xfce`-derived qubes
 
 - Update all AppVMs except for Whonix-related to use this template instead of the `41` template (except for `personal`, which will use a clone of `fedora-42-xfce` since it will be installing less trusted software)
 - Create a _cloned_ `fedora-42-xfce` template (`fedora-42-xfce-clone-1`)
@@ -20,8 +20,10 @@ qvm-template install fedora-42-xfce
   - For software that is not available through the updates proxy, I'll need to install them by giving this template network permissions, and then once they are installed into this template, remove network access from this template
   - https://www.qubes-os.org/doc/how-to-install-software/#using-direct-networking
   - Set the `personal` qube to use this as it's TemplateVM (instead of `fedora-42-xfce`, or `fedora-41-xfce`)
+- `Qube Manager > fedora-42-xfce-clone-1 > Settings > Basic > Disk Storage > Private storage max size`
+  - Adjust this from default (2GB) to 5GB
 
-#### Whonix-based qubes
+#### `whonix-X-workstation`-derived qubes
 
 - Create a clone of `whonix-workstation-17` (named `whonix-workstation-17-clone-1`) and update `anon-whonix` AppVM to use this template (`anon-whonix` ) to use the clone instead
 - `whonix-workstation-17-dvm` will continue using the same `whonix-workstation-17` template, because we likely don't need extraneous dependencies in disposable VMs, especially when they're expected to contain untrusted software in them. The less tools available to these probably the safer.
