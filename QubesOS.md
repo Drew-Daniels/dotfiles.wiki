@@ -173,7 +173,7 @@ curl -LO "https://github.com/cmus/cmus/archive/refs/tags/${pkg}"
 tar zxpf "$pkg"
 cd "cmus-${version}" || exit
 ./configure
-make install
+sudo make install
 ```
 
 ### `cmusfm`
