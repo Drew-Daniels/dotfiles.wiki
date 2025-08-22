@@ -287,30 +287,57 @@ sudo dnf install -y "./$pkg"
 
 ### `terraform-ls`
 
-TODO: Add steps to verify using signatures - https://releases.hashicorp.com/terraform-ls/0.36.5/
+https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli
+https://www.hashicorp.com/en/trust/security
+https://developer.hashicorp.com/well-architected-framework/verify-hashicorp-binary
+
+Import GPG Key:
+
+```bash
+curl -s https://www.hashicorp.com/.well-known/pgp-key.txt | gpg --import
+```
+
+Verify fingerprint is `C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F`
+
+```bash
+gpg --no-default-keyring \
+  --keyring /usr/share/keyrings/hashicorp-archive-keyring.gpg \
+  --fingerprint
+```
+
+Sign the key with my private key to indicate I trust this imported key:
+
+```bash
+gpg --sign-key 34365D9472D7468F
+```
 
 ```bash
 version="0.36.5"
 pkg="terraform-ls_${version}_linux_amd64.zip"
 shasums="terraform-ls_${version}_SHA256SUMS"
+sig="${shasums}.sig"
 base_url="https://releases.hashicorp.com/terraform-ls"
 
-curl -L --remote-name-all \
+curl -sL --remote-name-all \
   "${base_url}/${version}/${pkg}" \
-  "${base_url}/${version}/${shasums}"
+  "${base_url}/${version}/${shasums}" \
+  "${base_url}/${version}/${sig}"
 
-# NOTE: Not actually verified - need to verify integrity of SHASUMS file before assuming this is valid
-verified_sha=$(grep "$pkg" <"$shasums" | awk '{print $1}')
-download_sha=$(sha256sum "$pkg" | awk '{print $1}')
+# Verify signature
+if ! gpg --verify --quiet "$sig" "$shasums"; then
+  echo "Invalid signature"
+  exit 1
+fi
 
-if [ "$download_sha" != "$verified_sha" ]; then
+# Verify checksums
+if ! shasum -a 256 -c $shasums --ignore-missing --quiet; then
   echo "Could not install terraform-ls - verify checksums"
   exit 1
 fi
 
 unzip "$pkg" -d tmp
 sudo mv terraform-ls /usr/local/bin/terraform-ls
-rm "$pkg" "$shasums" tmp
+rm "$pkg" "$shasums" "$sig" tmp
 ```
 
 ### `typos-lsp`
