@@ -266,7 +266,7 @@ curl -L --remote-name-all \
   "$base_url/$pkg" \
   "$base_url/$sig"
 
-if ! gpg --verify "${sig}" ${pkg}; then
+if ! gpg --verify --quiet "${sig}" ${pkg}; then
   echo "Invalid signature"
   exit 1
 fi
@@ -530,8 +530,42 @@ rm "${pkg}"
 
 ### `monero`
 
-```bash
+https://www.getmonero.org/resources/user-guides/verification-allos-advanced.html
 
+Import GPG Public Key:
+
+```bash
+curl -sL "https://raw.githubusercontent.com/monero-project/monero/master/utils/gpg_keys/binaryfate.asc" | gpg --import
+```
+
+Verify the fingerprint matches `81AC 591F E9C4 B65C 5806  AFC3 F0AF 4D46 2A0B DF92` :
+
+```bash
+gpg --fingerprint F0AF4D462A0BDF92
+```
+
+Download and verify binary:
+
+```bash
+version="0.18.4.1"
+base_url="https://downloads.getmonero.org/gui"
+pkg="monero-gui-linux-x64-v${version}.tar.bz2"
+hashes="hashes.txt"
+
+curl -sLO "${base_url}/${pkg}"
+curl -sLO "https://www.getmonero.org/downloads/${hashes}"
+
+if ! gpg --verify ${hashes}; then
+  echo "Invalid signature"
+  exit 1
+fi
+
+if ! shasum -a 256 -c "${hashes}" --ignore-missing --quiet; then
+  echo "Hash mismatch"
+  exit 1
+fi
+
+tar -xvjf "$pkg"
 ```
 
 ## Software Installation (in `personal` AppVM)
