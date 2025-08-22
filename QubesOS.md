@@ -292,10 +292,25 @@ TODO: Add steps to verify using signatures - https://releases.hashicorp.com/terr
 ```bash
 version="0.36.5"
 pkg="terraform-ls_${version}_linux_amd64.zip"
-curl -LO "https://releases.hashicorp.com/terraform-ls/${version}/${pkg}"
+shasums="terraform-ls_${version}_SHA256SUMS"
+base_url="https://releases.hashicorp.com/terraform-ls"
+
+curl -L --remote-name-all \
+  "${base_url}/${version}/${pkg}" \
+  "${base_url}/${version}/${shasums}"
+
+# NOTE: Not actually verified - need to verify integrity of SHASUMS file before assuming this is valid
+verified_sha=$(grep "$pkg" <"$shasums" | awk '{print $1}')
+download_sha=$(sha256sum "$pkg" | awk '{print $1}')
+
+if [ "$download_sha" != "$verified_sha" ]; then
+  echo "Could not install terraform-ls - verify checksums"
+  exit 1
+fi
+
 unzip "$pkg" -d tmp
 sudo mv terraform-ls /usr/local/bin/terraform-ls
-rm "$pkg" tmp
+rm "$pkg" "$shasums" tmp
 ```
 
 ### `typos-lsp`
