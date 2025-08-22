@@ -239,32 +239,43 @@ gpg --fingerprint 0x6fc4c9f7f1be8fea 0xfe3348877809386c 0x3b2a6315cd51a673
 ```
 
 Should see:
+
 ```
 CAE1 092A D355 3FFD 21C0 5DE3 6FC4 C9F7 F1BE 8FEA
 59CA F0E9 6F23 F537 4794 5FD4 FE33 4887 7809 386C
 C092 1846 FED0 BF4C F28B E1D7 3B2A 6315 CD51 A673
 ```
 
+Sign keys to indicate they are trusted:
+
+```bash
+gpg --sign-key 0x6FC4C9F7F1BE8FEA
+gpg --sign-key 0xFE3348877809386C
+gpg --sign-key 0x3B2A6315CD51A673
+```
+
+Download files:
+
 ```bash
 version="4.2.2.1"
-base_url="https://electrum-ltc.org/download/"
+base_url="https://electrum-ltc.org/download"
 pkg="electrum-ltc-${version}-x86_64.AppImage"
-sig="electrum-ltc-4.2.2.1-x86_64.AppImage.asc"
+sig="${pkg}.asc"
+
 curl -L --remote-name-all \
   "$base_url/$pkg" \
   "$base_url/$sig"
-```
 
-Verify signature of downloaded file:
+if ! gpg --verify "${sig}" ${pkg}; then
+  echo "Invalid signature"
+  exit 1
+fi
 
-```bash
-gpg --verify Electrum-LTC-4.2.2.1.tar.gz.asc Electrum-LTC-4.2.2.1.tar.gz
-```
+chmod +x "$pkg"
 
-Extract and make available on `PATH`:
+sudo mv "$pkg" /usr/local/bin/electrum-ltc
 
-```bash
-tar -xzf Electrum-LTC-4.2.2.1.tar.gz
+rm "$pkg" "$sig"
 ```
 
 ### `protonmail`
