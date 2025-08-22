@@ -124,6 +124,30 @@ fi
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
+### `1Password Desktop`
+
+https://support.1password.com/install-linux/#fedora-or-red-hat-enterprise-linux
+
+> NOTE: Releases are signed with GPG Key: 3FEF9748469ADBE15DA7CA80AC2D62742012EA2
+
+Add the key for the 1Password yum repository
+
+```bash
+sudo rpm --import https://downloads.1password.com/linux/keys/1password.asc
+```
+
+Add the 1Password yum repository
+
+```bash
+sudo sh -c 'echo -e "[1password]\nname=1Password Stable Channel\nbaseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\ngpgkey=\"https://downloads.1password.com/linux/keys/1password.asc\"" > /etc/yum.repos.d/1password.repo'
+```
+
+Install 1Password
+
+```bash
+sudo dnf install 1password
+```
+
 ### Docker
 
 https://docs.docker.com/engine/install/fedora/#set-up-the-repository
@@ -573,7 +597,7 @@ tar -xvjf "$pkg"
 ### `chezmoi`-managed dotfiles initialization
 
 ```bash
-# TBD
+chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
 ```
 
 ### `mise`-managed runtimes
