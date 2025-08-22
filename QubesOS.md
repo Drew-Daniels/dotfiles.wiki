@@ -23,11 +23,16 @@ qvm-template install fedora-42-xfce
 - `Qube Manager > fedora-42-xfce-clone-1 > Settings > Basic > Disk Storage > Private storage max size`
   - Adjust this from default (2GB) to 20GB
 
+#### `personal` qube
+
+- Increase `Private storage max size` to `20GB`
+
 #### `whonix-X-workstation`-derived qubes
 
 - Create a clone of `whonix-workstation-17` (named `whonix-workstation-17-clone-1`) and update `anon-whonix` AppVM to use this template (`anon-whonix` ) to use the clone instead
 - `whonix-workstation-17-dvm` will continue using the same `whonix-workstation-17` template, because extraneous dependencies likely aren't wanted/needed in disposable VMs, especially when they're expected to contain untrusted software in them. The less tools available to these probably the safer.
 - Install all software needed into the `whonix-workstation-17-clone-1` template (likely a smaller subset of software than in the `fedora-42-xfce` qube)
+
 
 #### Recovery
 
