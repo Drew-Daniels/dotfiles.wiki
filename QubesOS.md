@@ -336,8 +336,8 @@ if ! shasum -a 256 -c $shasums --ignore-missing --quiet; then
 fi
 
 unzip "$pkg" -d tmp
-sudo mv terraform-ls /usr/local/bin/terraform-ls
-rm "$pkg" "$shasums" "$sig" tmp
+sudo mv tmp/terraform-ls /usr/local/bin/terraform-ls
+rm -rf "$pkg" "$shasums" "$sig" tmp
 ```
 
 ### `typos-lsp`
