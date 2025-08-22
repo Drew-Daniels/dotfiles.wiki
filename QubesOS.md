@@ -251,13 +251,24 @@ sudo dnf install -y "./$pkg"
 ### `terraform-ls`
 
 ```bash
-
+version="0.36.5"
+pkg="terraform-ls_${version}_linux_amd64.zip"
+curl -LO "https://releases.hashicorp.com/terraform-ls/${version}/${pkg}"
+unzip "$pkg" -d tmp
+sudo mv terraform-ls /usr/local/bin/terraform-ls
+rm "$pkg" tmp
 ```
 
 ### `typos-lsp`
 
 ```bash
-
+latest=$(get_latest_gh_release_tag "tekumara" "typos-lsp")
+tgz="typos-lsp-${latest}-x86_64-unknown-linux-gnu.tar.gz"
+curl -LO "https://github.com/tekumara/typos-lsp/releases/download/${latest}/$tgz"
+mkdir extracted
+tar -xzf "$tgz" -C extracted
+sudo cp extracted/typos-lsp /usr/local/bin/typos-lsp
+rm -rf extracted "$tgz"
 ```
 
 ### `marksman`
@@ -363,13 +374,13 @@ sudo mv stylua /usr/local/bin/stylua
 rm "$pkg"
 ```
 
-### `phpactor`
-
-```bash
-curl -LO "https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar"
-chmod a+x phpactor.phar
-sudo mv phpactor.phar /usr/local/bin/phpactor
-```
+<!-- ### `phpactor` -->
+<!---->
+<!-- ```bash -->
+<!-- curl -LO "https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar" -->
+<!-- chmod a+x phpactor.phar -->
+<!-- sudo mv phpactor.phar /usr/local/bin/phpactor -->
+<!-- ``` -->
 
 ### `starship`
 
