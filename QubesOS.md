@@ -128,7 +128,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 https://support.1password.com/install-linux/#fedora-or-red-hat-enterprise-linux
 
-> NOTE: Releases are signed with GPG Key: 3FEF9748469ADBE15DA7CA80AC2D62742012EA2
+> NOTE: Releases are signed with GPG Key: 3FEF9748469ADBE15DA7CA80AC2D62742012EA22
 
 Add the key for the 1Password yum repository
 
