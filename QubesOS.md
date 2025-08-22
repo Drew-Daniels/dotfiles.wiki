@@ -150,6 +150,8 @@ sudo dnf install 1password
 
 ### `1Password CLI`
 
+https://developer.1password.com/docs/cli/get-started/
+
 ```bash
 sudo dnf check-update -y 1password-cli && sudo dnf install 1password-cli
 ```
