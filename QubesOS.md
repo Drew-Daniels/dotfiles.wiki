@@ -275,7 +275,7 @@ chmod +x "$pkg"
 
 sudo mv "$pkg" /usr/local/bin/electrum-ltc
 
-rm "$pkg" "$sig"
+rm "$sig"
 ```
 
 ### `protonmail`
