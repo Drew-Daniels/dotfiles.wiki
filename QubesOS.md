@@ -250,6 +250,8 @@ sudo dnf install -y "./$pkg"
 
 ### `terraform-ls`
 
+TODO: Add steps to verify using signatures - https://releases.hashicorp.com/terraform-ls/0.36.5/
+
 ```bash
 version="0.36.5"
 pkg="terraform-ls_${version}_linux_amd64.zip"
