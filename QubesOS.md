@@ -148,6 +148,12 @@ Install 1Password
 sudo dnf install 1password
 ```
 
+### `1Password CLI`
+
+```bash
+sudo dnf check-update -y 1password-cli && sudo dnf install 1password-cli
+```
+
 ### Docker
 
 https://docs.docker.com/engine/install/fedora/#set-up-the-repository
