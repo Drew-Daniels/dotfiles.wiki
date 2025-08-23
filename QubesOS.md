@@ -560,6 +560,14 @@ sudo mv mergiraf /usr/bin/mergiraf
 rm "${pkg}"
 ```
 
+### `ueberzugpp`
+
+```bash
+dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:justkidding/Fedora_41/home:justkidding.repo
+
+dnf install ueberzugpp
+```
+
 ### `monero`
 
 https://www.getmonero.org/resources/user-guides/verification-allos-advanced.html
@@ -602,6 +610,8 @@ tar -xvjf "$pkg"
 
 ## Software Installation (in `personal` AppVM)
 
+- [ ] Look into also installing other rust binaries using `cargo` and uninstalling `rpm` installations where possible, for easier upgrades.
+
 ### `chezmoi`-managed dotfiles initialization
 
 ```bash
@@ -620,4 +630,10 @@ Rustup installs binaries into `~`. This means that in order for `rustup` to be u
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+### `viu`
+
+```bash
+cargo install --locked viu
 ```
