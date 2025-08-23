@@ -124,12 +124,6 @@ else
 fi
 ```
 
-### `rustup`
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
-
 ### `1Password Desktop`
 
 https://support.1password.com/install-linux/#fedora-or-red-hat-enterprise-linux
@@ -618,4 +612,12 @@ chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
 
 ```bash
 mise install
+```
+
+### `rustup`
+
+Rustup installs binaries into `~`. This means that in order for `rustup` to be used in an AppVM, `rustup` must be installed directly in the AppVM rather than through the TemplateVM.
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
