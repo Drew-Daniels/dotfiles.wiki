@@ -584,7 +584,9 @@ https://www.getmonero.org/resources/user-guides/cli_wallet_daemon_isolation_qube
 
 - Create two AppVMs, `monero-wallet-ws` and `monerod-ws`, that both use the `whonix-workstation-17-clone-1` template.
 - For `monero-wallet-ws`, set "Networking" to `None` and for `monerd-ws` set it to `sys-whonix`.
-- Ensure that the `monero-wallet-ws` has enough storage to store the entire Monero blockchain (or a pruned section it) - about ___
+- Ensure that the `monero-wallet-ws` has enough storage to store the entire Monero blockchain (or a pruned section it) - about 220GB full and 85GB pruned
+
+### Downloading Monero GUI into `whonix-workstation-17-clone-1` TemplateVM
 
 Import GPG Public Key:
 
@@ -622,7 +624,115 @@ fi
 tar -xvjf "$pkg"
 ```
 
-### De-activate network access
+#### `monerod-ws` setup
+
+Open an `Xfce Terminal` in `monerod-ws` AppVM
+
+Create `systemd` service file:
+
+```bash
+vim /home/user/monerod.service
+```
+
+Insert the following contents:
+
+```ini
+[Unit]
+Description=Monero Pruned Node
+After=network.target
+
+[Service]
+User=user
+Group=user
+
+Type=forking
+PIDFile=/home/user/.bitmonero/monerod.pid
+
+ExecStart=/usr/bin/monerod --detach --data-dir=/home/user/.bitmonero \
+    --no-igd --pidfile=/home/user/.bitmonero/monerod.pid \
+    --log-file=/home/user/.bitmonero/bitmonero.log --p2p-bind-ip=127.0.0.1 \
+    --prune-blockchain
+
+Restart=always
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Start this service on boot:
+
+```bash
+sudo vim /rw/config/rc.local
+```
+
+Enter contents:
+
+```bash
+cp /home/user/monerod.service /lib/systemd/system/
+systemctl start monerod.service
+```
+
+Make executable:
+
+```bash
+sudo chmod +x /rw/config/rc.local
+```
+
+Create RPC Action file:
+
+> NOTE: "usrlocal" is not a typo - this is a subdirectory of /rw
+
+```bash
+sudo mkdir /rw/usrlocal/etc/qubes-rpc
+sudo nano /rw/usrlocal/etc/qubes-rpc/user.monerod
+```
+
+Add this line:
+
+```
+socat STDIO TCP:localhost:18081
+```
+
+Shutdown `monerod-ws`
+
+#### `monero-wallet-ws` setup
+
+Open an `Xfce` terminal in the `monero-wallet-ws` AppVM
+
+Edit the file `/rw/config/rc.local`
+
+```bash
+sudo vim /rw/config/rc.local
+```
+
+Enter the following:
+
+```bash
+socat TCP-LISTEN:18081,fork,bind=127.0.0.1 EXEC:"qrexec-client-vm monerod-ws user.monerod"
+```
+
+Make it executable:
+
+```bash
+ sudo chmod +x /rw/config/rc.local
+```
+
+Shutdown the `monero-wallet-ws` AppVM
+
+#### `dom0` steps
+
+Create file:
+
+```bash
+vim /etc/qubes-rpc/policy/user.monerod
+```
+
+Add line:
+
+```
+monero-wallet-ws monerod-ws allow
+```
 
 ## Software Installation (in `personal` AppVM)
 
