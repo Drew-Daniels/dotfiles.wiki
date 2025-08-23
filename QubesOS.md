@@ -574,7 +574,6 @@ tar -xvjf "$pkg"
 
 ### De-activate network access
 
-
 ## Software Installation (in `personal` AppVM)
 
 ### `JetBrains Mono Nerd Font`
@@ -652,6 +651,14 @@ cargo install --locked mergiraf
 cargo install --locked viu
 ```
 
+## General Configurations
+
+## `Xfce`
+
+### `Xfce` configurations
+
+- Set `Appearance` to `Greybird-dark`
+
 ## `i3`
 
 https://www.qubes-os.org/doc/i3/
@@ -671,6 +678,18 @@ On the first time logging in, agree to generating the `i3` config in `/User/drew
 To edit this config, type `Mod+d` to bring up `dmenu`, then select `Application Finder`, select `Xfce Terminal`, which will open a `dom0` terminal.
 
 From here, edit the `~/.config/i3/config` file as necessary.
+
+### `i3` Configurations
+
+- Increase font size from 8 to 10
+- Make `dmenu` search case-insensitive by adding `-i` flag to `dmenu` command
+  > https://www.ncartron.org/make-dmenu-do-case-insensitive-searches.html
+- Increase gaps between windows:
+
+```
+gaps inner 5
+gaps outer 5
+```
 
 ## Backing Up
 
