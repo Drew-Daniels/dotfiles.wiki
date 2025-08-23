@@ -572,6 +572,9 @@ fi
 tar -xvjf "$pkg"
 ```
 
+### De-activate network access
+
+
 ## Software Installation (in `personal` AppVM)
 
 ### `JetBrains Mono Nerd Font`
@@ -647,6 +650,18 @@ cargo install --locked mergiraf
 
 ```bash
 cargo install --locked viu
+```
+
+## `i3`
+
+https://www.qubes-os.org/doc/i3/
+
+Open a `dom0` terminal (`Top Left Menu > Search > "dom0" > "Xfce Terminal"`)
+
+Then un:
+
+```bash
+sudo qubes-dom0-update i3 i3-settings-qubes
 ```
 
 ## Backing Up
