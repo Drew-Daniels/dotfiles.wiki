@@ -586,7 +586,9 @@ https://www.getmonero.org/resources/user-guides/cli_wallet_daemon_isolation_qube
 - For `monero-wallet-ws`, set "Networking" to `None` and for `monerd-ws` set it to `sys-whonix`.
 - Ensure that the `monero-wallet-ws` has enough storage to store the entire Monero blockchain (or a pruned section it) - about 220GB full and 85GB pruned
 
-### Downloading Monero GUI into `whonix-workstation-17-clone-1` TemplateVM
+#### `monerod-ws` setup
+
+Open an `Xfce Terminal` in `monerod-ws` AppVM
 
 Import GPG Public Key:
 
@@ -602,13 +604,16 @@ gpg --fingerprint F0AF4D462A0BDF92
 
 Download and verify binary:
 
+- [ ] Always pull in the latest binary
+
 ```bash
 version="0.18.4.1"
 base_url="https://downloads.getmonero.org/gui"
-pkg="monero-gui-linux-x64-v${version}.tar.bz2"
+pkg="monero-gui-linux-x64-v${version}"
+cpkg="$pkg.tar.bz2"
 hashes="hashes.txt"
 
-curl -sLO "${base_url}/${pkg}"
+curl -sLO "${base_url}/${cpkg}"
 curl -sLO "https://www.getmonero.org/downloads/${hashes}"
 
 if ! gpg --verify ${hashes}; then
@@ -621,12 +626,15 @@ if ! shasum -a 256 -c "${hashes}" --ignore-missing --quiet; then
   exit 1
 fi
 
-tar -xvjf "$pkg"
+tar -xvjf "$cpkg"
+
+# TODO: Install
+sudo ln -s "/home/user/monerod-gui-v${version}/monerod" /usr/bin/monerod
+
+rm "$cpkg" "$hashes"
 ```
 
-#### `monerod-ws` setup
-
-Open an `Xfce Terminal` in `monerod-ws` AppVM
+> NOTE: Will get a message saying key is not trusted, but this is expected, since it is not signed with personal key.
 
 Create `systemd` service file:
 
