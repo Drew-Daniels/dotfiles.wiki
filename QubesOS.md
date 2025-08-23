@@ -706,6 +706,8 @@ Shutdown `monerod-ws`
 
 #### `monero-wallet-ws` setup
 
+Open `Qube Manager`, find `monero-wallet-ws`, open Settings, and set Private memory amount to `100GB`.
+
 Open an `Xfce` terminal in the `monero-wallet-ws` AppVM
 
 Edit the file `/rw/config/rc.local`
