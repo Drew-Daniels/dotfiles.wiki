@@ -301,7 +301,7 @@ fi
 
 chmod +x "$pkg"
 
-sudo mv "$pkg" /usr/local/bin/electrum-ltc
+sudo mv "$pkg" /usr/bin/electrum-ltc
 
 rm "$sig"
 ```
@@ -377,7 +377,7 @@ if ! shasum -a 256 -c $shasums --ignore-missing --quiet; then
 fi
 
 unzip "$pkg" -d tmp
-sudo mv tmp/terraform-ls /usr/local/bin/terraform-ls
+sudo mv tmp/terraform-ls /usr/bin/terraform-ls
 rm -rf "$pkg" "$shasums" "$sig" tmp
 ```
 
@@ -389,7 +389,7 @@ tgz="typos-lsp-${latest}-x86_64-unknown-linux-gnu.tar.gz"
 curl -LO "https://github.com/tekumara/typos-lsp/releases/download/${latest}/$tgz"
 mkdir extracted
 tar -xzf "$tgz" -C extracted
-sudo cp extracted/typos-lsp /usr/local/bin/typos-lsp
+sudo cp extracted/typos-lsp /usr/bin/typos-lsp
 rm -rf extracted "$tgz"
 ```
 
@@ -399,7 +399,7 @@ rm -rf extracted "$tgz"
 latest=$(get_latest_gh_release_tag "artempyanykh" "marksman")
 curl -LO "https://github.com/artempyanykh/marksman/releases/download/${latest}/marksman-linux-x64"
 chmod +x marksman-linux-x64
-sudo mv marksman-linux-x64 /usr/local/bin/marksman
+sudo mv marksman-linux-x64 /usr/bin/marksman
 ```
 
 ### `lua-language-server`
@@ -413,7 +413,7 @@ tgz="lua-language-server-${latest}-linux-x64.tar.gz"
 curl -LO "$base_url/$tgz"
 mkdir extracted
 tar -xzf "$tgz" -C extracted
-sudo cp ./extracted/bin/lua-language-server /usr/local/bin/
+sudo cp ./extracted/bin/lua-language-server /usr/bin/
 rm -rf "$tgz" extracted
 ```
 
@@ -436,7 +436,7 @@ curl -L --remote-name-all \
 if cosign verify-blob --certificate=checksums.txt.pem --signature=checksums.txt.keyless.sig --certificate-identity-regexp="^https://github.com/terraform-linters/tflint" --certificate-oidc-issuer=https://token.actions.githubusercontent.com checksums.txt; then
   if sha256sum --ignore-missing -c checksums.txt; then
     unzip "$zip"
-    sudo cp tflint /usr/local/bin/
+    sudo cp tflint /usr/bin/
     rm "$zip" "$checksums" "$pem" "$sig" tflint
   else
     echo "Checksum verification failed for tflint"
@@ -465,7 +465,7 @@ verified_sha=$(cat "$sha")
 
 if [ "$download_sha" = "$verified_sha" ]; then
   unzip "$zip"
-  sudo cp clojure-lsp /usr/local/bin/
+  sudo cp clojure-lsp /usr/bin/
   rm "$zip" "$sha" clojure-lsp
 else
   echo "Could not verify clojure-lsp download SHA"
@@ -482,7 +482,7 @@ pkg="obsidian-${version}.AppImage"
 # NOTE: When initially syncing vaults, may need to rm -rf ~/vaults/<vault-name> so Obsidian can create a new <vault-name> folder in ~/vaults
 curl -LO "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/$pkg"
 chmod +x "./$pkg"
-sudo mv "$pkg" /usr/local/bin/obsidian
+sudo mv "$pkg" /usr/bin/obsidian
 ```
 
 ### `stylua`
@@ -492,7 +492,7 @@ version="2.1.0"
 pkg="stylua-linux-x86_64.zip"
 curl -sLO "https://github.com/JohnnyMorganz/StyLua/releases/download/v${version}/${pkg}"
 unzip "$pkg"
-sudo mv stylua /usr/local/bin/stylua
+sudo mv stylua /usr/bin/stylua
 rm "$pkg"
 ```
 
@@ -501,7 +501,7 @@ rm "$pkg"
 <!-- ```bash -->
 <!-- curl -LO "https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar" -->
 <!-- chmod a+x phpactor.phar -->
-<!-- sudo mv phpactor.phar /usr/local/bin/phpactor -->
+<!-- sudo mv phpactor.phar /usr/bin/phpactor -->
 <!-- ``` -->
 
 ### `starship`
@@ -529,7 +529,7 @@ version="0.9.0"
 pkg="jless-v${version}-x86_64-unknown-linux-gnu.zip"
 curl -LO "https://github.com/PaulJuliusMartinez/jless/releases/download/v${version}/${pkg}"
 unzip "$pkg"
-sudo mv jless /usr/local/bin/jless
+sudo mv jless /usr/bin/jless
 rm "$pkg"
 ```
 
@@ -552,7 +552,7 @@ version="0.13.0"
 pkg="mergiraf_x86_64-unknown-linux-gnu.tar.gz"
 curl -LO "https://codeberg.org/mergiraf/mergiraf/releases/download/v${version}/${pkg}"
 tar -xzf "${pkg}"
-sudo mv mergiraf /usr/local/bin/mergiraf
+sudo mv mergiraf /usr/bin/mergiraf
 rm "${pkg}"
 ```
 
