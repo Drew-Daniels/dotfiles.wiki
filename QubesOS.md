@@ -71,8 +71,12 @@ Install Fedora COPR packages through updates proxy:
 ```bash
 sudo dnf copr enable jdxcode/mise
 sudo dnf install -y mise
+
 sudo dnf copr enable lihaohong/yazi
 sudo dnf install -y yazi
+
+sudo dnf copr enable karlinator/jdtls 
+sudo dnf install -y jdtls
 ```
 
 ### Non-Fedora Repository Software
