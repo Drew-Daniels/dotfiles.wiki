@@ -644,6 +644,8 @@ vim /home/user/monerod.service
 
 Insert the following contents:
 
+> NOTE: Should see if symlink from `/usr/local/bin/monerod` to `/home/usr/monerod-gui-v0.18.4.1/monerod` is persisted across reboots. This way it is not necessary to hardcode a path to binary in the `monerod.service` file.
+
 ```ini
 [Unit]
 Description=Monero Pruned Node
@@ -656,7 +658,7 @@ Group=user
 Type=forking
 PIDFile=/home/user/.bitmonero/monerod.pid
 
-ExecStart=/usr/bin/monerod --detach --data-dir=/home/user/.bitmonero \
+ExecStart=/home/user/monero-gui-v0.18.4.1/monerod --detach --data-dir=/home/user/.bitmonero \
     --no-igd --pidfile=/home/user/.bitmonero/monerod.pid \
     --log-file=/home/user/.bitmonero/bitmonero.log --p2p-bind-ip=127.0.0.1 \
     --prune-blockchain
