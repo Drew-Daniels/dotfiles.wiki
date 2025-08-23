@@ -562,11 +562,13 @@ rm "${pkg}"
 
 ### `ueberzugpp`
 
-```bash
-dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:justkidding/Fedora_41/home:justkidding.repo
+> NOTE: Fedora 42 build is not available: https://github.com/jstkdng/ueberzugpp/issues/256
 
-dnf install ueberzugpp
-```
+<!-- ```bash -->
+<!-- dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:justkidding/Fedora_41/home:justkidding.repo -->
+<!---->
+<!-- dnf install ueberzugpp -->
+<!-- ``` -->
 
 ### `monero`
 
