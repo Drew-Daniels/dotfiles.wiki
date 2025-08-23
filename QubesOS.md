@@ -588,6 +588,8 @@ https://www.getmonero.org/resources/user-guides/cli_wallet_daemon_isolation_qube
 
 #### `monerod-ws` setup
 
+Open `Qube Manager`, find `monerod-ws`, open Settings, and set Private memory amount to `100GB`, since this Qube will need to store a pruned version of the blockchain.
+
 Open an `Xfce Terminal` in `monerod-ws` AppVM
 
 Import GPG Public Key:
@@ -708,8 +710,6 @@ Shutdown `monerod-ws`
 
 #### `monero-wallet-ws` setup
 
-Open `Qube Manager`, find `monero-wallet-ws`, open Settings, and set Private memory amount to `100GB`.
-
 Open an `Xfce` terminal in the `monero-wallet-ws` AppVM
 
 Edit the file `/rw/config/rc.local`
@@ -744,6 +744,27 @@ Add line:
 
 ```
 monero-wallet-ws monerod-ws allow
+```
+
+TODO: Figure out why the service fails, but can run the daemon without issues manually.
+
+### Workaround:
+
+Start both `monero-wallet-ws` and `monerod-ws` AppVMs
+
+Run the following:
+
+```bash
+/home/user/monero-gui-v0.18.4.1/monerod --detach --data-dir=/home/user/.bitmonero \
+    --no-igd --pidfile=/home/user/.bitmonero/monerod.pid \
+    --log-file=/home/user/.bitmonero/bitmonero.log --p2p-bind-ip=127.0.0.1 \
+    --prune-blockchain`
+```
+
+Monitor the process:
+
+```bash
+tail -f .bitmonero/bitmonero.log
 ```
 
 ## Software Installation (in `personal` AppVM)
