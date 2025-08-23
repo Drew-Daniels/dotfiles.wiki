@@ -50,7 +50,7 @@ Change `Copy keyboard shortcut` to `Ctrl+Win+C`
 
 Change `Paste keyboard shortcut` to `Ctrl+Win+V`
 
-## Software Installation (in Template Clone)
+## Software Installation (in `fedora-42-xfce-clone-1`)
 
 ### Fedora Packages
 
@@ -531,6 +531,8 @@ curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
 <!---->
 <!-- dnf install ueberzugpp -->
 <!-- ``` -->
+
+## Software Installation (in `whonix-workstation-17-clone-1`)
 
 ### `monero`
 
