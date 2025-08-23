@@ -581,7 +581,7 @@ mkdir -p ~/.local/share/fonts
 
 pkg="JetBrainsMono.tar.xz"
 
-cd ~/.local/share/fonts && curl -fLO "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${pkg}"
+curl -LO "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${pkg}"
 
 tar -xf "$pkg" -C ~/.local/share/fonts
 
