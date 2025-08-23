@@ -574,6 +574,22 @@ tar -xvjf "$pkg"
 
 ## Software Installation (in `personal` AppVM)
 
+### `JetBrains Mono Nerd Font`
+
+```bash
+mkdir -p ~/.local/share/fonts
+
+pkg="JetBrainsMono.tar.xz"
+
+cd ~/.local/share/fonts && curl -fLO "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${pkg}"
+
+tar -xf "$pkg" -C ~/.local/share/fonts
+
+rm "$pkg"
+
+cd ~ || exit
+```
+
 ### `chezmoi`-managed dotfiles initialization
 
 ```bash
