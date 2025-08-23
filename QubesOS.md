@@ -66,6 +66,14 @@ Install Fedora packages through updates proxy:
 sudo dnf install -y chafa xclip rust-analyzer ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks jetbrains-mono-fonts-all neovim tmux alacritty ImageMagick zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
 ```
 
+If installing `jless` from source:
+
+> See https://github.com/PaulJuliusMartinez/jless/issues/87#issuecomment-1733457653
+
+```bash
+sudo dnf install -y libxcb libxcb-devel rust-x11rb+dl-libxcb-devel xcb-util
+```
+
 Install Fedora COPR packages through updates proxy:
 
 ```bash
@@ -514,52 +522,6 @@ rm "$pkg"
 curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
 ```
 
-### `jless`
-
-<!-- Install dependencies - see https://github.com/PaulJuliusMartinez/jless/issues/87#issuecomment-1733457653 -->
-<!---->
-<!-- ```bash -->
-<!-- sudo dnf install -y libxcb libxcb-devel rust-x11rb+dl-libxcb-devel xcb-util -->
-<!-- ``` -->
-<!---->
-<!-- Build and install: -->
-<!---->
-<!-- ```bash -->
-<!-- cargo install jless --locked -->
-<!-- ``` -->
-
-```bash
-version="0.9.0"
-pkg="jless-v${version}-x86_64-unknown-linux-gnu.zip"
-curl -LO "https://github.com/PaulJuliusMartinez/jless/releases/download/v${version}/${pkg}"
-unzip "$pkg"
-sudo mv jless /usr/bin/jless
-rm "$pkg"
-```
-
-### `cargo-binstall`
-
-```bash
-curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
-```
-
-<!-- ### `cargo-update` -->
-<!---->
-<!-- ```bash -->
-<!-- cargo install cargo-update --locked -->
-<!-- ``` -->
-
-### `mergiraf`
-
-```bash
-version="0.13.0"
-pkg="mergiraf_x86_64-unknown-linux-gnu.tar.gz"
-curl -LO "https://codeberg.org/mergiraf/mergiraf/releases/download/v${version}/${pkg}"
-tar -xzf "${pkg}"
-sudo mv mergiraf /usr/bin/mergiraf
-rm "${pkg}"
-```
-
 ### `ueberzugpp`
 
 > NOTE: Fedora 42 build is not available: https://github.com/jstkdng/ueberzugpp/issues/256
@@ -632,6 +594,39 @@ Rustup installs binaries into `~`. This means that in order for `rustup` to be u
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+### `cargo-binstall`
+
+```bash
+cargo install --locked cargo-binstall
+```
+
+### `cargo-update`
+
+```bash
+cargo install --locked cargo-update
+```
+
+### `jless`
+
+```bash
+cargo install jless --locked
+```
+
+### `mergiraf`
+
+<!-- ```bash -->
+<!-- version="0.13.0" -->
+<!-- pkg="mergiraf_x86_64-unknown-linux-gnu.tar.gz" -->
+<!-- curl -LO "https://codeberg.org/mergiraf/mergiraf/releases/download/v${version}/${pkg}" -->
+<!-- tar -xzf "${pkg}" -->
+<!-- sudo mv mergiraf /usr/bin/mergiraf -->
+<!-- rm "${pkg}" -->
+<!-- ``` -->
+
+```bash
+cargo install --locked mergiraf
 ```
 
 ### `viu`
