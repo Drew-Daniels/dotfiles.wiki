@@ -27,12 +27,13 @@ qvm-template install fedora-42-xfce
 
 - Increase `Private storage max size` to `20GB`
 
+> NOTE: Binaries installed into `/usr/local/bin` will _not_ be available to qubes - so they _must_ be installed into `/usr/bin`
+
 #### `whonix-X-workstation`-derived qubes
 
 - Create a clone of `whonix-workstation-17` (named `whonix-workstation-17-clone-1`) and update `anon-whonix` AppVM to use this template (`anon-whonix` ) to use the clone instead
 - `whonix-workstation-17-dvm` will continue using the same `whonix-workstation-17` template, because extraneous dependencies likely aren't wanted/needed in disposable VMs, especially when they're expected to contain untrusted software in them. The less tools available to these probably the safer.
 - Install all software needed into the `whonix-workstation-17-clone-1` template (likely a smaller subset of software than in the `fedora-42-xfce` qube)
-
 
 #### Recovery
 
@@ -516,7 +517,7 @@ rm "$pkg"
 ### `starship`
 
 ```bash
-curl -sS https://starship.rs/install.sh | sh
+curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
 ```
 
 ### `jless`
