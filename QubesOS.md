@@ -648,3 +648,7 @@ cargo install --locked mergiraf
 ```bash
 cargo install --locked viu
 ```
+
+## Backing Up
+
+- [ ] Document backup strategy: https://www.qubes-os.org/doc/how-to-back-up-restore-and-migrate/
