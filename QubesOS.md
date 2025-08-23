@@ -63,7 +63,7 @@ sudo dnf upgrade
 Install Fedora packages through updates proxy:
 
 ```bash
-sudo dnf install -y ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks jetbrains-mono-fonts-all neovim tmux alacritty ImageMagick zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
+sudo dnf install -y rust-analyzer ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks jetbrains-mono-fonts-all neovim tmux alacritty ImageMagick zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
 ```
 
 Install Fedora COPR packages through updates proxy:
@@ -75,7 +75,7 @@ sudo dnf install -y mise
 sudo dnf copr enable lihaohong/yazi
 sudo dnf install -y yazi
 
-sudo dnf copr enable karlinator/jdtls 
+sudo dnf copr enable karlinator/jdtls
 sudo dnf install -y jdtls
 ```
 
