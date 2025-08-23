@@ -580,6 +580,11 @@ sudo apt autoremove
 ### `monero`
 
 https://www.getmonero.org/resources/user-guides/verification-allos-advanced.html
+https://www.getmonero.org/resources/user-guides/cli_wallet_daemon_isolation_qubes_whonix.html
+
+- Create two AppVMs, `monero-wallet-ws` and `monerod-ws`, that both use the `whonix-workstation-17-clone-1` template.
+- For `monero-wallet-ws`, set "Networking" to `None` and for `monerd-ws` set it to `sys-whonix`.
+- Ensure that the `monero-wallet-ws` has enough storage to store the entire Monero blockchain (or a pruned section it) - about ___
 
 Import GPG Public Key:
 
