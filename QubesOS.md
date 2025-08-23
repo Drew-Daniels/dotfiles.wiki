@@ -658,11 +658,19 @@ https://www.qubes-os.org/doc/i3/
 
 Open a `dom0` terminal (`Top Left Menu > Search > "dom0" > "Xfce Terminal"`)
 
-Then un:
+Then run:
 
 ```bash
 sudo qubes-dom0-update i3 i3-settings-qubes
 ```
+
+Log out, and when logging back in, choose `i3` as display manager.
+
+On the first time logging in, agree to generating the `i3` config in `/User/drew/.config/i3`
+
+To edit this config, type `Mod+d` to bring up `dmenu`, then select `Application Finder`, select `Xfce Terminal`, which will open a `dom0` terminal.
+
+From here, edit the `~/.config/i3/config` file as necessary.
 
 ## Backing Up
 
