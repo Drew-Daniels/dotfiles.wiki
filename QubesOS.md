@@ -574,8 +574,6 @@ tar -xvjf "$pkg"
 
 ## Software Installation (in `personal` AppVM)
 
-- [ ] Look into also installing other rust binaries using `cargo` and uninstalling `rpm` installations where possible, for easier upgrades.
-
 ### `chezmoi`-managed dotfiles initialization
 
 ```bash
