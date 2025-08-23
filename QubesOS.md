@@ -31,7 +31,9 @@ qvm-template install fedora-42-xfce
 
 #### `whonix-X-workstation`-derived qubes
 
-- Create a clone of `whonix-workstation-17` (named `whonix-workstation-17-clone-1`) and update `anon-whonix` AppVM to use this template (`anon-whonix` ) to use the clone instead
+- Create a clone of `whonix-gateway-17` AND `whonix-workstation-17` (named `whonix-gateway-17-clone-1`, `whonix-workstation-17-clone-1` resp.) and update:
+  - `sys-whonix` AppVM to use `whonix-gateway-17-clone-1` instead of `whonix-gateway-17`
+  - `anon-whonix` AppVM to use `whonix-workstation-17-clone-1` instead of `whonix-workstation-17`
 - `whonix-workstation-17-dvm` will continue using the same `whonix-workstation-17` template, because extraneous dependencies likely aren't wanted/needed in disposable VMs, especially when they're expected to contain untrusted software in them. The less tools available to these probably the safer.
 - Install all software needed into the `whonix-workstation-17-clone-1` template (likely a smaller subset of software than in the `fedora-42-xfce` qube)
 
@@ -532,7 +534,48 @@ curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
 <!-- dnf install ueberzugpp -->
 <!-- ``` -->
 
-## Software Installation (in `whonix-workstation-17-clone-1`)
+## Software Installation (in `whonix-gateway-17-clone-1` and `whonix-workstation-17-clone-1`)
+
+NOTE: On my actual installation, I did the following configurations in both `whonix-workstation-17` and `whonix-workstation-17-clone-1`, but if doing this again, should just do this in `whonix-workstation-17-clone-1` or whatever clone of the next version of the whonix workstation template I download, instead of the base TemplateVM.
+
+### `Whonix Apt Repository`
+
+In `whonix-gateway-17-clone-1` terminal, run the following to check if Whonix APT repository is enabled:
+
+```bash
+systemcheck -v
+```
+
+https://www.whonix.org/wiki/Project-APT-Repository#Command_Line_Interface
+https://www.whonix.org/wiki/Onionizing_Repositories#Onionize_derivative.list
+
+```bash
+sudo repository-dist --enable --repository stable --transport onion
+```
+
+> NOTE: If I ever need to make changes to the Whonix APT configuration, delete the file created (`/etc/apt/sources.list.d/derivative.list`) and re-run `sudo repository-dist`.
+
+Run the following again to verify if packages can be upgraded:
+
+```bash
+systemcheck -v
+```
+
+Upgrade packages:
+
+```bash
+upgrade-nonroot
+```
+
+Remove unnecessary packages:
+
+```bash
+sudo apt autoremove
+```
+
+> NOTE: Repeat the same steps for `whonix-workstation-17-clone-1`!
+
+## Software Installation (only in `whonix-workstation-17-clone-1`)
 
 ### `monero`
 
