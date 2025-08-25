@@ -280,8 +280,8 @@ sudo pkg install node22
 Install global dependencies:
 
 ```sh
-npm i -g
-pnpm \
+npm i -g \
+  pnpm \
   jgit \
   fsh-sushi \
   gofsh \
