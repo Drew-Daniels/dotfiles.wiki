@@ -340,14 +340,143 @@ pip install --user \
 
 ##### `openjdk`
 
-```sh
+- [ ] Create an issue in `mise` about the inability to install `openjdk` on FreeBSD
 
+```sh
+❯ mise install java@21
+mise ERROR Failed to install tool: java@21
+
+java@21:
+   0: HTTP status client error (404 Not Found) for url (https://mise-java.jdx.dev/jvm/ga/freebsd/x86_64.json)
+
+Location:
+   /home/drew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mise-2025.8.20/src/http.rs:291
+
+Backtrace omitted. Run with RUST_BACKTRACE=1 environment variable to display it.
+Run with RUST_BACKTRACE=full to include source snippets.
+mise ERROR Run with --verbose or MISE_VERBOSE=1 for more information
+mise mise 2025.8.20 by @jdx – install                                                                            ⠙  0smise WARN  Failed to resolve tool version list for java: [~/.config/mise/config.toml] java@21: HTTP status client error (404 Not Found) for url (https://mise-java.jdx.dev/jvm/ga/freebsd/x86_64.json)
 ```
 
 #### `mise`-managed runtimes
 
 ```sh
 mise install
+```
+
+- [ ] Create an issue in `mise` about the inability to install `nodejs` on FreeBSD:
+
+```sh
+❯ mise install node@22.17.1 --verbose
+DEBUG ARGS: /home/drew/.cargo/bin/mise install node@22.17.1 --verbose
+DEBUG config: ~/.config/mise/config.toml
+INFO  mise 2025.8.20 by @jdx – install
+DEBUG install_some_versions: node@22.17.1
+DEBUG GET http://mise-versions.jdx.dev/node
+DEBUG starting new connection: http://mise-versions.jdx.dev/
+DEBUG GET http://mise-versions.jdx.dev/node 200 OK
+INFO  node@22.17.1    install
+INFO  node@22.17.1    download node-v22.17.1-freebsd-x64.tar.gz
+DEBUG GET Downloading https://nodejs.org/dist/v22.17.1/node-v22.17.1-freebsd-x64.tar.gz to ~/.local/share/mise/downloads/node/22.17.1/node-v22.17.1-freebsd-x64.tar.gz
+DEBUG GET https://nodejs.org/dist/v22.17.1/node-v22.17.1-freebsd-x64.tar.gz
+DEBUG starting new connection: https://nodejs.org/
+DEBUG GET https://nodejs.org/dist/v22.17.1/node-v22.17.1-freebsd-x64.tar.gz 404 Not Found
+DEBUG precompiled node not found
+INFO  node@22.17.1    download node-v22.17.1.tar.gz
+DEBUG GET Downloading https://nodejs.org/dist/v22.17.1/node-v22.17.1.tar.gz to ~/.local/share/mise/downloads/node/22.17.1/node-v22.17.1.tar.gz
+DEBUG GET https://nodejs.org/dist/v22.17.1/node-v22.17.1.tar.gz
+DEBUG GET https://nodejs.org/dist/v22.17.1/node-v22.17.1.tar.gz 200 OK
+DEBUG GET Downloading https://nodejs.org/dist/v22.17.1/SHASUMS256.txt to ~/.local/share/mise/downloads/node/22.17.1/SHASUMS256.txt
+DEBUG GET https://nodejs.org/dist/v22.17.1/SHASUMS256.txt
+DEBUG GET https://nodejs.org/dist/v22.17.1/SHASUMS256.txt 200 OK
+DEBUG GET Downloading https://nodejs.org/dist/v22.17.1/SHASUMS256.txt.sig to ~/.local/share/mise/downloads/node/22.17.1/SHASUMS256.asc
+DEBUG GET https://nodejs.org/dist/v22.17.1/SHASUMS256.txt.sig
+DEBUG GET https://nodejs.org/dist/v22.17.1/SHASUMS256.txt.sig 200 OK
+DEBUG $ gpg --quiet --import
+DEBUG $ gpg --quiet --trust-model always --verify /home/drew/.local/share/mise/downloads/node/22.17.1/SHASUMS256.asc /home/drew/.local/share/mise/downloads/node/22.17.1/SHASUMS256.txt
+gpg: Signature made Tue Jul 15 16:12:03 2025 MDT
+gpg:                using RSA key 890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4
+gpg: Good signature from "RafaelGSS <rafael.nunu@hotmail.com>" [expired]
+INFO  node@22.17.1    checksum node-v22.17.1.tar.gz
+INFO  node@22.17.1    extract node-v22.17.1.tar.gz
+DEBUG tar -xf /home/drew/.local/share/mise/downloads/node/22.17.1/node-v22.17.1.tar.gz -C /tmp/mise
+DEBUG $ sh -c ./configure --prefix=/home/drew/.local/share/mise/installs/node/22.17.1
+INFO  node@22.17.1    Node.js configure: Found Python 3.12.10...
+INFO  node@22.17.1    INFO: configure completed successfully
+DEBUG $ sh -c make -j8
+INFO  node@22.17.1    --- .DEFAULT ---
+INFO  node@22.17.1    : invalid option -- J
+INFO  node@22.17.1    Usage: gmake [options] [target] ...
+INFO  node@22.17.1    Options:
+INFO  node@22.17.1      -b, -m                      Ignored for compatibility.
+INFO  node@22.17.1      -B, --always-make           Unconditionally make all targets.
+INFO  node@22.17.1      -C DIRECTORY, --directory=DIRECTORY
+INFO  node@22.17.1                                  Change to DIRECTORY before doing anything.
+INFO  node@22.17.1      -d                          Print lots of debugging information.
+INFO  node@22.17.1      --debug[=FLAGS]             Print various types of debugging information.
+INFO  node@22.17.1      -e, --environment-overrides
+INFO  node@22.17.1                                  Environment variables override makefiles.
+INFO  node@22.17.1      -E STRING, --eval=STRING    Evaluate STRING as a makefile statement.
+INFO  node@22.17.1      -f FILE, --file=FILE, --makefile=FILE
+INFO  node@22.17.1                                  Read FILE as a makefile.
+INFO  node@22.17.1      -h, --help                  Print this message and exit.
+INFO  node@22.17.1      -i, --ignore-errors         Ignore errors from recipes.
+INFO  node@22.17.1      -I DIRECTORY, --include-dir=DIRECTORY
+INFO  node@22.17.1                                  Search DIRECTORY for included makefiles.
+INFO  node@22.17.1      -j [N], --jobs[=N]          Allow N jobs at once; infinite jobs with no arg.
+INFO  node@22.17.1      --jobserver-style=STYLE     Select the style of jobserver to use.
+INFO  node@22.17.1      -k, --keep-going            Keep going when some targets can't be made.
+INFO  node@22.17.1      -l [N], --load-average[=N], --max-load[=N]
+INFO  node@22.17.1                                  Don't start multiple jobs unless load is below N.
+INFO  node@22.17.1      -L, --check-symlink-times   Use the latest mtime between symlinks and target.
+INFO  node@22.17.1      -n, --just-print, --dry-run, --recon
+INFO  node@22.17.1                                  Don't actually run any recipe; just print them.
+INFO  node@22.17.1      -o FILE, --old-file=FILE, --assume-old=FILE
+INFO  node@22.17.1                                  Consider FILE to be very old and don't remake it.
+INFO  node@22.17.1      -O[TYPE], --output-sync[=TYPE]
+INFO  node@22.17.1                                  Synchronize output of parallel jobs by TYPE.
+INFO  node@22.17.1      -p, --print-data-base       Print make's internal database.
+INFO  node@22.17.1      -q, --question              Run no recipe; exit status says if up to date.
+INFO  node@22.17.1      -r, --no-builtin-rules      Disable the built-in implicit rules.
+INFO  node@22.17.1      -R, --no-builtin-variables  Disable the built-in variable settings.
+INFO  node@22.17.1      --shuffle[={SEED|random|reverse|none}]
+INFO  node@22.17.1                                  Perform shuffle of prerequisites and goals.
+INFO  node@22.17.1      -s, --silent, --quiet       Don't echo recipes.
+INFO  node@22.17.1      --no-silent                 Echo recipes (disable --silent mode).
+INFO  node@22.17.1      -S, --no-keep-going, --stop
+INFO  node@22.17.1                                  Turns off -k.
+INFO  node@22.17.1      -t, --touch                 Touch targets instead of remaking them.
+INFO  node@22.17.1      --trace                     Print tracing information.
+INFO  node@22.17.1      -v, --version               Print the version number of make and exit.
+INFO  node@22.17.1      -w, --print-directory       Print the current directory.
+INFO  node@22.17.1      --no-print-directory        Turn off -w, even if it was turned on implicitly.
+INFO  node@22.17.1      -W FILE, --what-if=FILE, --new-file=FILE, --assume-new=FILE
+INFO  node@22.17.1                                  Consider FILE to be infinitely new.
+INFO  node@22.17.1      --warn-undefined-variables  Warn when an undefined variable is referenced.
+INFO  node@22.17.1    This program built for amd64-portbld-freebsd14.2
+INFO  node@22.17.1    Report bugs to <bug-make@gnu.org>
+INFO  node@22.17.1    *** [.DEFAULT] Error code 2
+INFO  node@22.17.1    make: stopped in /tmp/mise/node-v22.17.1
+1 error
+ERROR sh failed
+Error:
+   0: Failed to install tool: node@22.17.1
+
+      node@22.17.1:
+         0: failed to install core:node@22.17.1
+         1: sh exited with non-zero status: exit code 2
+
+      Location:
+         /home/drew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mise-2025.8.20/src/cmd.rs:479
+
+      Backtrace omitted. Run with RUST_BACKTRACE=1 environment variable to display it.
+      Run with RUST_BACKTRACE=full to include source snippets.
+
+Location:
+   /home/drew/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mise-2025.8.20/src/toolset/mod.rs:256
+
+Version:
+   2025.8.20 freebsd-x64 (2025-08-25)
 ```
 
 #### Extraneous Dependencies
