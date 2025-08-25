@@ -2,6 +2,11 @@
 
 - To scroll in console history, press `Fn+s` to enter Scroll Lock mode and then use the up and down arrow keys to scroll through history.
 
+# Copy/Paste Notes
+
+- To copy, select text with mouse and press middle button on touchpad
+- To paste, `Shift+Insert`
+
 # Initial configuration
 
 Install `sudo` package
@@ -48,7 +53,7 @@ fc-cache # just in case manual refresh necessary
 
 ## Editor
 
-Install `vim` for initial edits
+Install `vim` and `wl-clipboard` for initial edits
 
 ```sh
 sudo pkg install vim
@@ -97,8 +102,10 @@ sudo service seatd start
 
 Install `sway` and other dependencies:
 
+> NOTE: Is `dmenu` necessary?
+
 ```sh
-pkg install sway swayidle swaylock-effects alacritty dmenu-wayland dmenu
+pkg install sway waybar pavucontrol swayrbar swayidle swaylock-effects alacritty wmenu
 ```
 
 Add my user to the `video` group
@@ -114,14 +121,143 @@ mkdir ~/.config/sway
 cp /usr/local/etc/sway/config ~/.config/sway
 ```
 
-#### Base Dependencies
+Install browser:
+
+```sh
+sudo pkg install firefox
+```
+
+Install core dependencies for building `ruby`:
+
+```sh
+pkg install devel/autoconf devel/bison devel/patch lang/gcc lang/rust databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
+```
+
+Install other core dependencies
 
 ```bash
 pkg install \
   mise \
   chezmoi \
+  wget \
+  jq \
+  git \
+  git-credential-oauth \
   neovim \
-  strawberry-1.2.12
+  wl-clipboard \
+  ripgrep \
+  git-delta \
+  fish \
+  fzf \
+  fd-find \
+  bat \
+  ctags \
+  tmux \
+  automake \
+  zoxide \
+  yq \
+  dust \
+  rofi \
+  librespeed-cli \
+  feh \
+  xmlstarlet \
+  nmap \
+  openvpn \
+  wireguard-tools \
+  plocate \
+  foliate \
+  neomutt \
+  nvme-cli \
+  obs-studio \
+  direnv \
+  gitleaks \
+  weechat \
+  hexyl \
+  qutebrowser \
+  gh \
+  glab \
+  ncmpcpp \
+  libmpd \
+  qt6ct \
+  mpv \
+  usbutils \
+  strawberry \
+  lsd \
+  hs-pandoc \
+  zathura-pdf-mupdf \
+  mumble \
+  qalculate-qt \
+  isync \
+  py311-urlscan \
+  msmtp \
+  abook \
+  tree-sitter \
+  llvm20 \
+  cheese \
+  ImageMagick7 \
+  difftastic \
+  libreoffice \
+  yazi \
+  jdtls \
+  1password-client
 ```
 
+> NOTE: `jdtls` not available in FreeBSD Packages
+
 #### Extraneous Dependencies
+
+##### 1Password Desktop:
+
+https://support.1password.com/install-linux/?openChat#arm-or-other-distributions-targz
+
+Download 1Password for amd64:
+
+```sh
+curl -sSO https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz
+```
+
+Extract and move the files:
+
+```sh
+sudo tar -xf 1password-latest.tar.gz
+sudo mkdir -p /opt/1Password
+sudo mv 1password-*/* /opt/1Password
+```
+
+Run the installation script
+
+```sh
+sudo /opt/1Password/after-install.sh
+```
+
+Open 1Password Desktop
+
+```sh
+1password
+```
+
+##### `py311-electrum`:
+
+Electrum Bitcoin wallet
+
+```sh
+sudo pkg install py311-electrum
+```
+
+Add user to operator group (for hardware wallet support)
+
+```sh
+pw groupmod operator -m drew
+```
+
+Edit configuration
+
+```sh
+vim /usr/local/etc/devd/hardware_wallet.conf
+```
+
+Restart devd to load the new rules
+
+```sh
+/etc/rc.d/devd restart
+```

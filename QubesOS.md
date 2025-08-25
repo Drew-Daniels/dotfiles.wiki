@@ -62,10 +62,22 @@ Upgrade
 sudo dnf upgrade
 ```
 
+Download COPR package plugin:
+
+```bash
+sudo dnf install -y dnf-plugins-core
+```
+
 Install Fedora packages through updates proxy:
 
 ```bash
-sudo dnf install -y chafa xclip rust-analyzer ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks neovim tmux alacritty ImageMagick ImageMagic-devel zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel dnf-plugins-core autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
+sudo dnf install -y chafa xclip rust-analyzer ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks neovim tmux alacritty ImageMagick ImageMagic-devel zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice
+```
+
+Install dependencies to build ruby:
+
+```bash
+sudo dnf install -y autoconf gcc rust patch make bzip2 openssl-devel libyaml-devel libffi-devel readline-devel gdbm-devel ncurses-devel perl-FindBin zlib-ng-compat-devel
 ```
 
 If installing `jless` from source:
@@ -756,9 +768,9 @@ Run the following:
 
 ```bash
 /home/user/monero-gui-v0.18.4.1/monerod --detach --data-dir=/home/user/.bitmonero \
-    --no-igd --pidfile=/home/user/.bitmonero/monerod.pid \
-    --log-file=/home/user/.bitmonero/bitmonero.log --p2p-bind-ip=127.0.0.1 \
-    --prune-blockchain
+  --no-igd --pidfile=/home/user/.bitmonero/monerod.pid \
+  --log-file=/home/user/.bitmonero/bitmonero.log --p2p-bind-ip=127.0.0.1 \
+  --prune-blockchain
 ```
 
 Monitor the process:
