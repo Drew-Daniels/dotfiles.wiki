@@ -106,7 +106,7 @@ Install `sway` and other dependencies:
 > NOTE: Is `dmenu` necessary?
 
 ```sh
-pkg install sway waybar pavucontrol swayrbar swayidle swaylock-effects alacritty wmenu
+pkg install sway waybar pavucontrol swayrbar swayidle swayr sway-audio-idle-inhibit swaylock-effects alacritty wmenu
 ```
 
 Add my user to the `video` group
