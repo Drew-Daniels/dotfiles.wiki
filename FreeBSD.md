@@ -1,6 +1,7 @@
 # `Xterm` notes
 
 - To scroll in console history, press `Fn+s` to enter Scroll Lock mode and then use the up and down arrow keys to scroll through history.
+- To exit scroll lock, press `Fn+s` again
 
 # Copy/Paste Notes
 
@@ -258,6 +259,12 @@ pkg install \
 chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
 ```
 
+#### `mise`-managed runtimes
+
+```sh
+mise install
+```
+
 #### Extraneous Dependencies
 
 ##### 1Password Desktop:
@@ -342,4 +349,24 @@ Restart devd to load the new rules
 
 ```sh
 /etc/rc.d/devd restart
+```
+
+##### `cheese`
+
+Start `webcamd` automatically at system startup:
+
+```sh
+sudo sysrc webcamd_enable=YES
+```
+
+Restart `devd` to start `webcam`:
+
+```sh
+sudo service devd restart
+```
+
+Add user to the `webcamd` group
+
+```sh
+sudo pw groupmod webcamd -m drew
 ```
