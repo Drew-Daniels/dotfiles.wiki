@@ -127,10 +127,45 @@ Install browser:
 sudo pkg install firefox
 ```
 
+#### `rust`
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+### `cargo-binstall`
+
+```bash
+cargo install --locked cargo-binstall
+```
+
+### `cargo-update`
+
+```bash
+cargo install --locked cargo-update
+```
+
+### `mergiraf`
+
+<!-- ```bash -->
+<!-- version="0.13.0" -->
+<!-- pkg="mergiraf_x86_64-unknown-linux-gnu.tar.gz" -->
+<!-- curl -LO "https://codeberg.org/mergiraf/mergiraf/releases/download/v${version}/${pkg}" -->
+<!-- tar -xzf "${pkg}" -->
+<!-- sudo mv mergiraf /usr/bin/mergiraf -->
+<!-- rm "${pkg}" -->
+<!-- ``` -->
+
+```bash
+cargo install --locked mergiraf
+```
+
+#### `ruby` dependencies
+
 Install core dependencies for building `ruby`:
 
 ```sh
-pkg install devel/autoconf devel/bison devel/patch lang/gcc lang/rust databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
+pkg install devel/autoconf devel/bison devel/patch lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
 ```
 
 Install other core dependencies
@@ -199,35 +234,71 @@ pkg install \
   libreoffice \
   yazi \
   jdtls \
-  1password-client
+  1password-client \
+  jless \
+  viu
 ```
 
 > NOTE: `jdtls` not available in FreeBSD Packages
+
+#### Download and install dotfiles
+
+```sh
+chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+```
 
 #### Extraneous Dependencies
 
 ##### 1Password Desktop:
 
+TBD - Need to come back and edit these steps
+
 https://support.1password.com/install-linux/?openChat#arm-or-other-distributions-targz
 
-Download 1Password for amd64:
+Import public key for 1Password using below fingerprint:
+
+```sh
+gpg --recv-keys "3FEF9748469ADBE15DA7CA80AC2D62742012EA22"
+```
+
+Download 1Password for amd64 - signed with public key `3FEF9748469ADBE15DA7CA80AC2D62742012EA22`
 
 ```sh
 curl -sSO https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz
 ```
 
+Download the signature file.
+
+```sh
+curl -sSO https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz.sig
+```
+
+Verify the signature:
+
+```sh
+gpg --verify 1password-latest.tar.gz.sig 1password-latest.tar.gz
+```
+
 Extract and move the files:
+
+> NOTE: Move the `.tar.gz` file into `/usr/local/1Password` also - the `after-install.sh` script will need it.
 
 ```sh
 sudo tar -xf 1password-latest.tar.gz
-sudo mkdir -p /opt/1Password
-sudo mv 1password-*/* /opt/1Password
+sudo mkdir -p /usr/local/1Password
+sudo mv 1password-*/* /usr/local/1Password
+```
+
+Edit the installation script (replacing `/opt` with `/usr/local`)
+
+```sh
+vim /usr/local/1Password/after-install.sh
 ```
 
 Run the installation script
 
 ```sh
-sudo /opt/1Password/after-install.sh
+sudo /usr/local/1Password/after-install.sh
 ```
 
 Open 1Password Desktop
