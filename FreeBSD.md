@@ -160,6 +160,12 @@ cargo install --locked cargo-update
 cargo install --locked mergiraf
 ```
 
+### `mise`
+
+```sh
+cargo binstall mise
+```
+
 #### `ruby` dependencies
 
 Install core dependencies for building `ruby`:
@@ -168,11 +174,16 @@ Install core dependencies for building `ruby`:
 pkg install devel/autoconf devel/bison devel/patch lang/gcc databases/gdbm devel/gmake devel/libffi textproc/libyaml devel/ncurses security/openssl devel/readline
 ```
 
+### `starship`
+
+```bash
+curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
+```
+
 Install other core dependencies
 
 ```bash
 pkg install \
-  mise \
   chezmoi \
   wget \
   jq \
