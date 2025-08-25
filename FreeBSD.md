@@ -261,6 +261,7 @@ pkg install \
   yazi \
   jdtls \
   1password-client \
+  keepassxc \
   jless \
   viu
 ```
