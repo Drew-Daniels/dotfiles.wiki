@@ -187,11 +187,19 @@ pkg install devel/autoconf devel/bison devel/patch lang/gcc databases/gdbm devel
 curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
 ```
 
+### `chezmoi`
+
+Installs `chezmoi` into `/usr/local/bin`, downloads dotfiles, and symlinks them to target directory (`$HOME`)
+
+```sh
+cd /usr/local || exit
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply Drew-Daniels
+```
+
 Install other core dependencies
 
 ```bash
 pkg install \
-  chezmoi \
   wget \
   jq \
   git \
@@ -258,12 +266,6 @@ pkg install \
 ```
 
 > NOTE: `jdtls` not available in FreeBSD Packages
-
-#### Download and install dotfiles
-
-```sh
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
-```
 
 #### `mise`-managed runtimes
 
