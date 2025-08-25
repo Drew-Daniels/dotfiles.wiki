@@ -271,7 +271,7 @@ pkg install \
 
 ##### `node`
 
-Install runtime:
+Install runtime and compatible `npm`
 
 ```sh
 sudo pkg install node22 npm-node22
@@ -280,7 +280,7 @@ sudo pkg install node22 npm-node22
 Install global dependencies:
 
 ```sh
-npm i -g \
+sudo npm i -g \
   pnpm \
   jgit \
   fsh-sushi \
@@ -309,7 +309,20 @@ npm i -g \
 ##### `python`
 
 ```sh
+sudo pkg install python311 py311-pip
+```
 
+```sh
+pip install --user \
+  visidata \
+  xlrd \
+  openpyxl \
+  PyYAML \
+  python-language-server \
+  beets \
+  basedpyright \
+  ruff \
+  stay-awake
 ```
 
 ##### `openjdk`

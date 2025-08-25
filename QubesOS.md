@@ -829,6 +829,12 @@ cargo install --locked cargo-binstall
 cargo install --locked cargo-update
 ```
 
+### `tree-sitter-cli`
+
+```bash
+cargo binstall tree-sitter-cli
+```
+
 ### `jless`
 
 ```bash
