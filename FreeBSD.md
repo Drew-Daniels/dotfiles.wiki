@@ -146,6 +146,12 @@ cargo install --locked cargo-binstall
 cargo install --locked cargo-update
 ```
 
+### `tree-sitter-cli`:
+
+```sh
+cargo binstall tree-sitter-cli
+```
+
 ### `mergiraf`
 
 <!-- ```bash -->
