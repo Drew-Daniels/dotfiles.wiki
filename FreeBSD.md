@@ -134,6 +134,18 @@ sudo pkg install firefox
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
+Install nightly:
+
+```sh
+rustup toolchain install nightly
+```
+
+Set it as the default toolchain:
+
+```sh
+rustup default nightly
+```
+
 ### `cargo-binstall`
 
 ```bash
