@@ -274,7 +274,7 @@ pkg install \
 Install runtime:
 
 ```sh
-sudo pkg install node22
+sudo pkg install node22 npm-node22
 ```
 
 Install global dependencies:
