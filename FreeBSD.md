@@ -1,3 +1,11 @@
+# TODO
+
+- [ ] Figure out how to install `blink.cmp` binary
+- [ ] Create `node` issue in `mise`
+- [ ] Create `openjdk` issue in `mise`
+- [ ] Create `chezmoi` issue related to `.chezmoi.os` and `.chezmoi.osRelease` variables not working with `FreeBSD`
+- [ ] Fix whatever the issue is with `vim-gutentags`
+
 # `Xterm` notes
 
 - To scroll in console history, press `Fn+s` to enter Scroll Lock mode and then use the up and down arrow keys to scroll through history.
