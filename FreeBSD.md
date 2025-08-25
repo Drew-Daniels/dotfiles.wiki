@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] Figure out how to install 1Password Desktop on FreeBSD - or migrate to using KeepassXC desktop and it's browser extension
 - [ ] Figure out how to install `blink.cmp` binary
 - [ ] Create `node` issue in `mise`
 - [ ] Create `openjdk` issue in `mise`
@@ -488,64 +489,6 @@ Version:
 ```
 
 #### Extraneous Dependencies
-
-##### 1Password Desktop:
-
-TBD - Need to come back and edit these steps
-
-https://support.1password.com/install-linux/?openChat#arm-or-other-distributions-targz
-
-Import public key for 1Password using below fingerprint:
-
-```sh
-gpg --recv-keys "3FEF9748469ADBE15DA7CA80AC2D62742012EA22"
-```
-
-Download 1Password for amd64 - signed with public key `3FEF9748469ADBE15DA7CA80AC2D62742012EA22`
-
-```sh
-curl -sSO https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz
-```
-
-Download the signature file.
-
-```sh
-curl -sSO https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz.sig
-```
-
-Verify the signature:
-
-```sh
-gpg --verify 1password-latest.tar.gz.sig 1password-latest.tar.gz
-```
-
-Extract and move the files:
-
-> NOTE: Move the `.tar.gz` file into `/usr/local/1Password` also - the `after-install.sh` script will need it.
-
-```sh
-sudo tar -xf 1password-latest.tar.gz
-sudo mkdir -p /usr/local/1Password
-sudo mv 1password-*/* /usr/local/1Password
-```
-
-Edit the installation script (replacing `/opt` with `/usr/local`)
-
-```sh
-vim /usr/local/1Password/after-install.sh
-```
-
-Run the installation script
-
-```sh
-sudo /usr/local/1Password/after-install.sh
-```
-
-Open 1Password Desktop
-
-```sh
-1password
-```
 
 ##### `py311-electrum`:
 
