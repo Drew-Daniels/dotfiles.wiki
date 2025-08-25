@@ -267,6 +267,57 @@ pkg install \
 
 > NOTE: `jdtls` not available in FreeBSD Packages
 
+#### non-`mise`-managed runtimes
+
+##### `node`
+
+Install runtime:
+
+```sh
+sudo pkg install node22
+```
+
+Install global dependencies:
+
+```sh
+npm i -g
+pnpm \
+  jgit \
+  fsh-sushi \
+  gofsh \
+  oclif \
+  tree-sitter-cli \
+  yarn \
+  nx \
+  @nestjs/cli \
+  json-sort-cli \
+  vim-language-server \
+  @olrtg/emmet-language-server \
+  @microsoft/compose-language-service \
+  live-server \
+  eslint_d \
+  @fsouza/prettierd \
+  vscode-langservers-extracted \
+  vue-language-server \
+  tailwindcss-language-server \
+  bash-language-server \
+  dockerfile-language-server-nodejs \
+  yaml-language-server \
+  typescript-language-server
+```
+
+##### `python`
+
+```sh
+
+```
+
+##### `openjdk`
+
+```sh
+
+```
+
 #### `mise`-managed runtimes
 
 ```sh
