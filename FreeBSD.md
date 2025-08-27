@@ -233,6 +233,7 @@ pkg install \
   fzf \
   fd-find \
   bat \
+  bat-extras \
   ctags \
   tmux \
   automake \
