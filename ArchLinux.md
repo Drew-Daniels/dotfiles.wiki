@@ -15,6 +15,8 @@ sudo pacman -S wget automake mise chezmoi shfmt jq git-credential-oauth ripgrep 
 
 Install dependencies required to build `ruby`:
 
+https://github.com/rbenv/ruby-build/wiki#arch-linux
+
 ```bash
 pacman -S --needed base-devel rust libffi libyaml openssl zlib
 ```
