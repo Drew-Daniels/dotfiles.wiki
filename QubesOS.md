@@ -592,6 +592,9 @@ sudo apt autoremove
 ### `monero`
 
 https://www.getmonero.org/resources/user-guides/verification-allos-advanced.html
+
+https://www.whonix.org/wiki/Monero_Wallet_Isolation
+
 https://www.getmonero.org/resources/user-guides/cli_wallet_daemon_isolation_qubes_whonix.html
 
 - Create two AppVMs, `monero-wallet-ws` and `monerod-ws`, that both use the `whonix-workstation-17-clone-1` template.
