@@ -658,7 +658,7 @@ vim /home/user/monerod.service
 
 Insert the following contents:
 
-> NOTE: Should see if symlink from `/usr/local/bin/monerod` to `/home/usr/monerod-gui-v0.18.4.1/monerod` is persisted across reboots. This way it is not necessary to hardcode a path to binary in the `monerod.service` file.
+> NOTE: Should see if symlink from `/usr/local/bin/monerod` to `/home/usr/monero-gui-v0.18.4.1/monerod` is persisted across reboots. This way it is not necessary to hardcode a path to binary in the `monerod.service` file.
 
 ```ini
 [Unit]
