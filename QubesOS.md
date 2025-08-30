@@ -725,6 +725,8 @@ Shutdown `monerod-ws`
 
 #### `monero-wallet-ws` setup
 
+Copy the `monero-gui-v0.18.4.1` folder from the `monerd-ws` qube to the `monero-wallet-ws` qube's home folder.
+
 Open an `Xfce` terminal in the `monero-wallet-ws` AppVM
 
 Edit the file `/rw/config/rc.local`
@@ -761,26 +763,14 @@ Add line:
 monero-wallet-ws monerod-ws allow
 ```
 
-TODO: Figure out why the service fails, but can run the daemon without issues manually.
+#### Create the wallet
 
-### Workaround:
+https://www.whonix.org/wiki/Monero_Wallet_Isolation#Monero_Wallet_GUI_First_Time_Setup
+
+### Running:
 
 Start both `monero-wallet-ws` and `monerod-ws` AppVMs
 
-Run the following:
-
-```bash
-/home/user/monero-gui-v0.18.4.1/monerod --detach --data-dir=/home/user/.bitmonero \
-  --no-igd --pidfile=/home/user/.bitmonero/monerod.pid \
-  --log-file=/home/user/.bitmonero/bitmonero.log --p2p-bind-ip=127.0.0.1 \
-  --prune-blockchain
-```
-
-Monitor the process:
-
-```bash
-tail -f .bitmonero/bitmonero.log
-```
 
 ## Software Installation (in `personal` AppVM)
 
