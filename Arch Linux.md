@@ -1,6 +1,7 @@
 # TODO
 - [ ] Figure out why `obsidian` is not launched in pane 3 in `sway` (but is on NixOS)
 - [ ] Figure out why `sway` is not starting automatically upon login
+- [ ] Ensure default browser is set to `qutebrowser` - when authenticating with `git-credential-oauth` Firefox is being used
 
 Install and initialize `man-db`:
 
