@@ -1,11 +1,9 @@
 # TODO
 
-- [ ] Figure out why `obsidian` is not launched in pane 3 in `sway` (but is on NixOS)
 - [ ] Figure out why `sway` is not starting automatically upon login
 - [ ] Ensure default browser is set to `qutebrowser` - when authenticating with `git-credential-oauth` Firefox is being used
 - [ ] Program the `fn` key to act as `ctrl` and vice-versa
 - [ ] Configure light/dark theming: https://wiki.archlinux.org/title/Dark_mode_switching
-- [ ] Figure out why `swaybar` theme is not the same as on NixOS
 
 Install and initialize `man-db`:
 
