@@ -560,9 +560,17 @@ chmod u+x "${pkg}"
 sudo mv "${pkg}" /usr/bin/trezor-suite
 ```
 
+Manually install `udev` rules:
+
+```bash
+sudo curl https://data.trezor.io/udev/51-trezor.rules -o /etc/udev/rules.d/51-trezor.rules
+```
+
 ### Post-installation
 
 Disable `sys-net` network connection in `fedora-42-xfce-clone-1` now that it is no longer needed.
+
+Restart.
 
 ## Software Installation (in `whonix-gateway-17-clone-1` and `whonix-workstation-17-clone-1`)
 
