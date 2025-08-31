@@ -557,7 +557,7 @@ curl -LO "https://data.trezor.io/suite/releases/desktop/latest/${pkg}"
 
 chmod u+x "${pkg}"
 
-mv "${pkg}" /usr/bin/trezor-suite
+sudo mv "${pkg}" /usr/bin/trezor-suite
 ```
 
 ### Post-installation
