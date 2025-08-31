@@ -71,7 +71,7 @@ sudo dnf install -y dnf-plugins-core
 Install Fedora packages through updates proxy:
 
 ```bash
-sudo dnf install -y chafa xclip rust-analyzer ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks neovim tmux alacritty ImageMagick ImageMagic-devel zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice
+sudo dnf install -y chafa xclip rust-analyzer ShellCheck fuse fuse-libs wget automake strawberry shfmt beets beets-plugins beets-doc jq git-credential-oauth ripgrep git-delta fish fzf fd-find bat ctags awscli compat-lua luarocks neovim tmux alacritty ImageMagick ImageMagic-devel zoxide yq du-dust kiwix-desktop rofi speedtest-cli feh xmlstarlet nmap openvpn wireguard-tools plocate foliate gnome-disk-utility neomutt electrum nvme-cli obs-studio bemenu direnv gitleaks weechat hexyl qutebrowser gh glab ncmpcpp libmpd qt6ct mpv usbutils lsd pandoc zathura-pdf-mupdf mumble qalculate-qt isync urlscan msmtp abook tree-sitter clang-tools-extra difftastic libreoffice trezor-common
 ```
 
 Install dependencies to build ruby:
@@ -545,6 +545,24 @@ curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir /usr/bin
 <!---->
 <!-- dnf install ueberzugpp -->
 <!-- ``` -->
+
+### `trezor-suite`
+
+> TODO: Determine a way to always download the latest version
+
+```bash
+version="25.8.2"
+pkg="Trezor-Suite-${version}-linux-x86_64.AppImage"
+curl -LO "https://data.trezor.io/suite/releases/desktop/latest/${pkg}"
+
+chmod u+x "${pkg}"
+
+mv "${pkg}" /usr/bin/trezor-suite
+```
+
+### Post-installation
+
+Disable `sys-net` network connection in `fedora-42-xfce-clone-1` now that it is no longer needed.
 
 ## Software Installation (in `whonix-gateway-17-clone-1` and `whonix-workstation-17-clone-1`)
 
