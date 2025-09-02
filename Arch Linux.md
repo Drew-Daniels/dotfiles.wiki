@@ -1,5 +1,9 @@
 # TODO
 
+- [ ] Determine a backup strategy (using `restic` and `resticprofile`)
+
+# Setup
+
 Install dotfiles dependencies:
 
 ```bash
