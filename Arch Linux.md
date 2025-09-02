@@ -2,6 +2,7 @@
 
 - [ ] Determine a backup strategy (using `restic` and `resticprofile`)
 - [ ] Either install a file manager like `dolphin` or `thunar` or figure out a way to easily mount USB drives without needing to do all the steps in [USB/USB%20Drives.md](./USB Drives.md)
+- [ ] Figure out why Strawberry not respecting dark theme
 
 # Setup
 
