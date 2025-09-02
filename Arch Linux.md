@@ -1,7 +1,5 @@
 # TODO
 
-- [ ] Program the `fn` key to act as `ctrl` and vice-versa
-
 Install and initialize `man-db`:
 
 ```bash
