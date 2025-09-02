@@ -1,12 +1,5 @@
 # TODO
 
-Install and initialize `man-db`:
-
-```bash
-sudo pacman -S man-db
-sudo mandb # initialize the database
-```
-
 Install dotfiles dependencies:
 
 ```bash
@@ -19,7 +12,13 @@ Download and install dotfiles:
 chezmoi init Drew-Daniels/dotfiles --apply
 ```
 
-> NOTE: This will install all Arch Repository packages listed in `~/.local/share/chezmoi/.chezmoidata/archpackages.txt`
+> NOTE: This will install all Arch Repository packages listed in `~/.local/share/chezmoi/.chezmoidata/archpackages.jsonc`
+
+Initialize the `man-db` database:
+
+```bash
+sudo mandb
+```
 
 Set default `rust` toolchain:
 
@@ -43,12 +42,6 @@ Update `pip`:
 
 ```bash
 pip install --upgrade pip
-```
-
-Install extraneous `python` packages:
-
-```bash
-pip install streamrip
 ```
 
 Initialize `yay` database, and also allow automatic upgrades of development dependencies:
