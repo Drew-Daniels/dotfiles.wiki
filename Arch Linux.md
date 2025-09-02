@@ -21,10 +21,41 @@ Download and install dotfiles:
 chezmoi init Drew-Daniels/dotfiles --apply
 ```
 
-Install `yay`
+> NOTE: This will install all Arch Repository packages listed in `~/.local/share/chezmoi/.chezmoidata/archpackages.txt`
+
+Set default `rust` toolchain:
 
 ```bash
-sudo pacman -S yay
+rustup default stable
+```
+
+Install `mise`-managed runtimes:
+
+```bash
+mise install
+```
+
+Update `npm`:
+
+```bash
+npm update -g npm
+```
+
+Update `pip`:
+
+```bash
+pip install --upgrade pip
+```
+
+Install extraneous `python` packages:
+
+```bash
+pip install streamrip
+```
+
+Initialize `yay` database, and also allow automatic upgrades of development dependencies:
+
+```bash
 yay -Y --gendb
 yay -Syu --devel
 ```
