@@ -1,7 +1,6 @@
 # TODO
 
 - [ ] Program the `fn` key to act as `ctrl` and vice-versa
-- [ ] Configure light/dark theming: https://wiki.archlinux.org/title/Dark_mode_switching
 
 Install and initialize `man-db`:
 
