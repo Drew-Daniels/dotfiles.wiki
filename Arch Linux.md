@@ -1,7 +1,5 @@
 # TODO
 
-- [ ] Figure out why `sway` is not starting automatically upon login
-- [ ] Ensure default browser is set to `qutebrowser` - when authenticating with `git-credential-oauth` Firefox is being used
 - [ ] Program the `fn` key to act as `ctrl` and vice-versa
 - [ ] Configure light/dark theming: https://wiki.archlinux.org/title/Dark_mode_switching
 
