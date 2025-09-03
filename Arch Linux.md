@@ -9,7 +9,8 @@
   - Specifically, some icons in Waybar, and the icons displayed here (as an example): https://github.com/dlvhdr/gh-dash?tab=readme-ov-file#-features
 - [ ] Create a script to sync music from `~/Music` to `/mnt/usb-drive`
 - [ ] Consolidate music backup onto one SSD
-- [ ] Look into Cryptomator as a long-term storage solution
+- [ ] Look into Cryptomator as a long-term storage solution, and using `rclone` to upload files to cloud providers
+- [ ] Look into using `keepassxc` and browser extension as alternative to 1Password, and sync vaults across computers using `syncthing`
 
 # Setup
 
