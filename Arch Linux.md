@@ -8,6 +8,8 @@
 - [ ] Figure out why some icons cannot be displayed:
   - Specifically, some icons in Waybar, and the icons displayed here (as an example): https://github.com/dlvhdr/gh-dash?tab=readme-ov-file#-features
 - [ ] Create a script to sync music from `~/Music` to `/mnt/usb-drive`
+- [ ] Consolidate music backup onto one SSD
+- [ ] Look into Cryptomator as a long-term storage solution
 
 # Setup
 
