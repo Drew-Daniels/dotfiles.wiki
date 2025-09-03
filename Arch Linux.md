@@ -100,3 +100,25 @@ Enable the seatd service
 ```bash
 sudo systemctl start seatd.service
 ```
+
+# Setting Hardware & System Clocks
+
+https://wiki.archlinux.org/title/System_time
+
+Check the current hardware clock time
+
+```bash
+sudo hwclock --show
+```
+
+If the system clock time is out of date, update it to the current timezone's time:
+
+```bash
+timedatectl set-timezone $(curl https://ipapi.co/timezone)
+```
+
+Then, set the hardware clock to match the system time, if it's incorrect:
+
+```bash
+sudo hwclock --systohc
+```
