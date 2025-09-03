@@ -7,6 +7,7 @@
 - [ ] Configure `markdown-preview.nvim` plugin to work with Arch and MacOS but keep disabled on NixOS (or create alternative plugin that can be used on any OS)
 - [ ] Figure out why some icons cannot be displayed:
   - Specifically, some icons in Waybar, and the icons displayed here (as an example): https://github.com/dlvhdr/gh-dash?tab=readme-ov-file#-features
+- [ ] Create a script to sync music from `~/Music` to `/mnt/usb-drive`
 
 # Setup
 
