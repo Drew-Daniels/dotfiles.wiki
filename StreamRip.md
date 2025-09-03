@@ -1,0 +1,37 @@
+# Configuration
+
+Generate initial configuration file in `~/.config/streamrip/config.toml`
+
+```bash
+rip url <some-tidal-album-or-song-url>
+```
+
+Authenticate w/ Tidal.
+
+Update the following settings in the automatically created config file
+
+```bash
+nvim ~/.config/streamrip/config.toml
+```
+
+```yml
+[downloads]
+folder = "/mnt/usb-drive"
+
+# ... 
+
+[tidal]
+quality = 2
+download_videos = false
+
+# ...
+
+[filepaths]
+add_singles_to_folder = true
+
+# ... 
+
+[lastfm]
+# The source on which to search for the tracks.
+source = "tidal"
+```
