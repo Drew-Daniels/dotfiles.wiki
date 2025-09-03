@@ -35,3 +35,11 @@ add_singles_to_folder = true
 # The source on which to search for the tracks.
 source = "tidal"
 ```
+
+# Long term storage
+
+Copy files to SSD, and do not worry about preserving original permissions/file owner information (since this won't carry over to the external SSD):
+
+```bash
+sudo rsync -av --no-perms --progress ~/Music/* /mnt/usb-drive/
+```
