@@ -121,3 +121,13 @@ Then, set the hardware clock to match the system time, if it's incorrect:
 ```bash
 sudo hwclock --systohc
 ```
+
+# Editor setup
+
+## Install `neorg` parser
+
+```bash
+nvim
+
+# :Neorg sync-parsers
+```
