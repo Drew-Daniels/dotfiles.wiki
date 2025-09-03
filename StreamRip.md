@@ -16,7 +16,7 @@ nvim ~/.config/streamrip/config.toml
 
 ```yml
 [downloads]
-folder = "/mnt/usb-drive"
+folder = "/home/drew/Music"
 
 # ... 
 
