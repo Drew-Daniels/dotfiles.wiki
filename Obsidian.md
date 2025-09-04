@@ -11,6 +11,7 @@ Move onto remote sync steps
 
 - Launch Obsidian
 - Choose to sync from remote vaults
+- Set destination folder for each local vault to `~/vaults`
 
 # Post-Vault Sync
 
