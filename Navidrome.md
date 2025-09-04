@@ -1,5 +1,7 @@
 # Links
 
+> TODO: Email PikaPods to increase storage limit: https://docs.pikapods.com/faq#account-limits
+
 [`PikaPods` SFTP Documentation](https://docs.pikapods.com/manage/files#accessing-pod-files-using-sftp)
 [`rclone` SFTP Documentation](https://rclone.org/sftp/)
 
