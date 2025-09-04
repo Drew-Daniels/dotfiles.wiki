@@ -41,5 +41,5 @@ source = "tidal"
 Copy files to SSD, and do not worry about preserving original permissions/file owner information (since this won't carry over to the external SSD):
 
 ```bash
-sudo rsync -av --progress --no-perms --remove-source-files ~/Music/* /mnt/usb-drive/
+sudo rsync -av --progress --no-o --no-g --no-perms --remove-source-files ~/Music/* /mnt/usb-drive/
 ```
