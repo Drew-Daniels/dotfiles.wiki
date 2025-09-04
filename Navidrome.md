@@ -1,3 +1,9 @@
+# Pre-Sync
+
+```bash
+sudo rm -rf /mnt/usb-drive/**/._*
+```
+
 # Syncing to PikaPods
 
 ```bash
