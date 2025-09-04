@@ -1,6 +1,7 @@
 # Links
 
 > TODO: Email PikaPods to increase storage limit: https://docs.pikapods.com/faq#account-limits
+> TODO: Set env vars to enable Last.FM Integration
 
 [`PikaPods` SFTP Documentation](https://docs.pikapods.com/manage/files#accessing-pod-files-using-sftp)
 [`rclone` SFTP Documentation](https://rclone.org/sftp/)
