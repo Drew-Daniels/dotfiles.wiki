@@ -48,7 +48,7 @@ Install MacOS Distribution: https://www.patreon.com/c/jonaskvinge/posts
 ## `age` encryption
 
 ```bash
-age-keygen -o $HOME/key.txt
+age-keygen -o "$HOME"/key.txt
 # copy public key, and add it as an entry to `recipients` key in ~/.local/share/chezmoi/.chezmoi.toml.tmpl
 ```
 
@@ -94,7 +94,7 @@ brew services start php
 ```
 
 ```bash
-cat << EOF >> /opt/homebrew/etc/httpd/httpd.conf
+cat <<EOF >>/opt/homebrew/etc/httpd/httpd.conf
 ### CUSTOM BEGIN ###
 LoadModule php_module /opt/homebrew/opt/php/lib/httpd/modules/libphp.so
 
@@ -129,3 +129,12 @@ Required to use `gdb` on MacOS:
 curl -L https://raw.githubusercontent.com/conda-forge/gdb-feedstock/refs/heads/main/recipe/macos-codesign/macos-setup-codesign.sh | zsh
 ```
 
+## `bzl` installation
+
+https://docs.stack.build/docs/cli/installation/
+
+```zh
+curl -JLO https://get.bzl.io/darwin_amd64/bzl
+chmod +x bzl
+mv bzl /usr/local/bin/
+```
