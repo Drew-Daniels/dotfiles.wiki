@@ -41,7 +41,7 @@ Dry-run:
 ```bash
 restic backup \
   --exclude-file="$HOME/.config/restic/exclude.txt" \
-  --include-file="$HOME/.config/restic/include.txt" \
+  --files-from="$HOME/.config/restic/include.txt" \
   --dry-run \
   -vv
 ```
@@ -51,7 +51,7 @@ Uploads backup snapshot to S3:
 ```bash
 restic backup \
   --exclude-file="$HOME/.config/restic/exclude.txt" \
-  --include-file="$HOME/.config/restic/include.txt" \
+  --files-from="$HOME/.config/restic/include.txt" \
   -vv
 ```
 
