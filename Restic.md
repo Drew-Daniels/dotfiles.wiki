@@ -22,11 +22,7 @@ The following folders are backed up:
 `~/.config/restic/includes.txt`:
 
 ```
-/etc
 /home
-/root
-/opt
-/usr
 ```
 
 The following folders are excluded:
