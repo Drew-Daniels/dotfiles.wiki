@@ -29,3 +29,24 @@ cd /mtn/usb-drive || exit
 ```bash
 sudo unmount /mnt/usb-drive
 ```
+
+## Mounting - With `udisksctl`
+
+List devices (E.g., `/dev/sda`)
+
+```bash
+udisksctl status
+```
+
+Mount a block device partition:
+
+```bash
+udisksctl mount /dev/sda2
+```
+
+Unmount a block device partition:
+
+```bash
+udisksctl unmount /dev/sda2
+```
+
