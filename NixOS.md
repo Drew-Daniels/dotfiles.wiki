@@ -1,7 +1,14 @@
+# TODO
+
+- [ ] Configure `git-lfs` on NixOS: https://wiki.nixos.org/wiki/Git
+  > NOTE: However, do not let `home-manager` manage `gitconfig`, since this needs to be managed using `chezmoi`
+
+# Setup
+
 ```bash
 curl --silent --location --remote-name-all \
-    https://channels.nixos.org/nixos-24.11/latest-nixos-plasma6-x86_64-linux.iso.sha256 \
-    https://channels.nixos.org/nixos-24.11/latest-nixos-plasma6-x86_64-linux.iso
+  https://channels.nixos.org/nixos-24.11/latest-nixos-plasma6-x86_64-linux.iso.sha256 \
+  https://channels.nixos.org/nixos-24.11/latest-nixos-plasma6-x86_64-linux.iso
 ```
 
 # Updating
