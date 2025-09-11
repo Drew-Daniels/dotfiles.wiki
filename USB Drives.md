@@ -50,3 +50,8 @@ Unmount a block device partition:
 udisksctl unmount /dev/sda2
 ```
 
+# Formatting
+
+https://linuxvox.com/blog/linux-usb-stick-format/
+
+
