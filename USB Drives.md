@@ -54,4 +54,9 @@ udisksctl unmount /dev/sda2
 
 https://linuxvox.com/blog/linux-usb-stick-format/
 
+Example of formatting a USB partition, and giving it a persistent label of `SANDISK-USB`, instead of whatever it was before, or a default value.
+
+```bash
+sudo mkfs.fat -F 32 /dev/sda1 -n 'SANDISK-USB'
+```
 
