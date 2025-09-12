@@ -1,16 +1,7 @@
 # TODO
 
-- [ ] Wireguard client configuration
-- [ ] Determine a backup strategy (using `restic` and `resticprofile`)
-- [ ] Either install a file manager like `dolphin` or `thunar` or figure out a way to easily mount USB drives without needing to do all the steps in [USB/USB%20Drives.md](./USB Drives.md)
 - [ ] Figure out why Strawberry not respecting dark theme
-- [ ] Figure out why `sway-audio-idle-inhibit` doesn't seem to be working when watching YT videos
 - [ ] Configure `markdown-preview.nvim` plugin to work with Arch and MacOS but keep disabled on NixOS (or create alternative plugin that can be used on any OS)
-- [ ] Figure out why some icons cannot be displayed:
-  - Specifically, some icons in Waybar, and the icons displayed here (as an example): https://github.com/dlvhdr/gh-dash?tab=readme-ov-file#-features
-- [ ] Create a script to sync music from `~/Music` to `/mnt/usb-drive`
-- [ ] Consolidate music backup onto one SSD
-- [ ] Look into Cryptomator as a long-term storage solution, and using `rclone` to upload files to cloud providers
 - [ ] Look into using `keepassxc` and browser extension as alternative to 1Password, and sync vaults across computers using `syncthing`
 
 # Setup
