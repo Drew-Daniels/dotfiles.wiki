@@ -156,12 +156,12 @@ xdg-user-dirs-update
 https://bbs.archlinux.org/viewtopic.php?id=259721
 
 ```bash
-sudo mkdir /etc/environment.d
-sudo vim /etc/environment.d/qt6.conf
+sudo vim /etc/environment
 ```
 
-Add this line:
+Add these lines
 
-```ini
+```conf
+QT_QPA_PLATFORM=wayland
 QT_QPA_PLATFORMTHEME=qt6ct
 ```
