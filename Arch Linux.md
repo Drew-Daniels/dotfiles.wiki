@@ -67,6 +67,8 @@ yay "1password-cli"
 yay "git-credential-oauth"
 yay "swayr"
 yay "swayrbar"
+# TODO: Look into maintaining this package? Currently doesn't build, but would be nice to be able to use subsonic with mopidy
+# yay "mopidy-subidy"
 yay "mullvad-vpn-bin"
 yay "terraform-ls"
 yay "clojure-lsp-bin"
