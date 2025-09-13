@@ -1,6 +1,7 @@
 # TODO
 
 - [ ] Figure out why Strawberry not respecting dark theme
+- [ ] Configure Strawberry to always use currently selected output device
 - [ ] Configure `markdown-preview.nvim` plugin to work with Arch and MacOS but keep disabled on NixOS (or create alternative plugin that can be used on any OS)
 - [ ] Look into using `keepassxc` and browser extension as alternative to 1Password, and sync vaults across computers using `syncthing`
 
