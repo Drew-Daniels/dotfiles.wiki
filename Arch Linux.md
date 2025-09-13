@@ -134,7 +134,8 @@ nvim
 ## `vale-ls`
 
 ```bash
-curl -LO "https://github.com/errata-ai/vale-ls/releases/download/v0.4.0/vale-ls-aarch64-unknown-linux-gnu.zip"
-unzip vale-ls-aarch64-unknown-linux-gnu.zip
+curl -LO "https://github.com/errata-ai/vale-ls/releases/download/v0.4.0/vale-ls-x86_64-unknown-linux-gnu.zip"
+unzip vale-ls-x86_64-unknown-linux-gnu.zip
 sudo mv vale-ls /usr/bin/
+rm vale-ls-x86_64-unknown-linux-gnu.zip
 ```
