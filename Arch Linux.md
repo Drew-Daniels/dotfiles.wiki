@@ -141,3 +141,11 @@ unzip vale-ls-x86_64-unknown-linux-gnu.zip
 sudo mv vale-ls /usr/bin/
 rm vale-ls-x86_64-unknown-linux-gnu.zip
 ```
+
+## `XDG_*` Directory Initialization
+
+https://wiki.archlinux.org/title/XDG_user_directories
+
+```bash
+xdg-user-dirs-update
+```
