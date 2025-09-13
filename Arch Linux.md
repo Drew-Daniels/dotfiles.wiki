@@ -150,3 +150,18 @@ https://wiki.archlinux.org/title/XDG_user_directories
 ```bash
 xdg-user-dirs-update
 ```
+
+## QT Application Theming
+
+https://bbs.archlinux.org/viewtopic.php?id=259721
+
+```bash
+sudo mkdir /etc/environment.d
+sudo vim /etc/environment.d/qt6.conf
+```
+
+Add this line:
+
+```ini
+QT_QPA_PLATFORMTHEME=qt6ct
+```
