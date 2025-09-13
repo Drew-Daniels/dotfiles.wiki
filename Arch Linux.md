@@ -159,9 +159,8 @@ https://bbs.archlinux.org/viewtopic.php?id=259721
 sudo vim /etc/environment
 ```
 
-Add these lines
+Add this line:
 
 ```conf
-QT_QPA_PLATFORM=wayland
 QT_QPA_PLATFORMTHEME=qt6ct
 ```
