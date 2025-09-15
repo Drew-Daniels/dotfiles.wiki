@@ -1,3 +1,6 @@
+# TODO
+- [ ] Configure [commitlint](https://commitlint.js.org/) so that in every git repository I use, a git hook is run that ensures convention commit messages are used
+
 # User Setup
 
 NOTE: Will need Administrator privileges to use `root` permission
