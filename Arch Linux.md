@@ -5,6 +5,81 @@
 - [ ] Configure Strawberry to always use currently selected output device
 - [ ] Configure `markdown-preview.nvim` plugin to work with Arch and MacOS but keep disabled on NixOS (or create alternative plugin that can be used on any OS)
 - [ ] Look into using `keepassxc` and browser extension as alternative to 1Password, and sync vaults across computers using `syncthing`
+- [ ] Create an issue with `python-simple-term-menu` AUR package. Cannot build the latest version because of the following error:
+
+```console
+❯ yay -Syu --devel
+:: Synchronizing package databases...
+ core is up to date
+ extra is up to date
+:: Searching AUR for updates...
+:: Checking development packages...
+:: Searching databases for updates...
+ -> Missing AUR Debug Packages: qt5-wayland-decorations-debug
+ -> Flagged Out Of Date AUR Packages: git-credential-oauth
+:: 1 package to upgrade/install.
+1  aur/python-simple-term-menu  1.6.4-3 -> 1.6.6-3
+==> Packages to exclude: (eg: "1 2 3", "1-3", "^4" or repo name)
+ -> Excluding packages may cause partial upgrades and break systems
+==>
+AUR Dependency (1): python-simple-term-menu-1.6.6-3
+:: PKGBUILD up to date, skipping download: python-simple-term-menu
+  1 python-simple-term-menu          (Installed) (Build Files Exist)
+==> Packages to cleanBuild?
+==> [N]one [A]ll [Ab]ort [I]nstalled [No]tInstalled or (1 2 3, 1-3, ^4)
+==> A
+:: Deleting (1/1): /home/drew/.cache/yay/python-simple-term-menu
+HEAD is now at ffc14a5 Update .SRCINFO for version 1.6.6-3
+warning: could not open directory 'pkg/': Permission denied
+Removing pkg/
+Removing simple_term_menu-1.6.6.tar.gz
+Removing src/
+  1 python-simple-term-menu          (Installed) (Build Files Exist)
+==> Diffs to show?
+==> [N]one [A]ll [Ab]ort [I]nstalled [No]tInstalled or (1 2 3, 1-3, ^4)
+==> A
+ -> python-simple-term-menu: No changes -- skipping
+
+:: Proceed with install? [Y/n] y
+==> Making package: python-simple-term-menu 1.6.6-3 (Tue 23 Sep 2025 12:40:18 PM MDT)
+==> Retrieving sources...
+  -> Downloading simple_term_menu-1.6.6.tar.gz...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 35493  100 35493    0     0  1136k      0 --:--:-- --:--:-- --:--:-- 1155k
+==> WARNING: Skipping verification of source file PGP signatures.
+==> Validating source files with sha256sums...
+    simple_term_menu-1.6.6.tar.gz ... Passed
+:: (1/1) Parsing SRCINFO: python-simple-term-menu
+==> Making package: python-simple-term-menu 1.6.6-3 (Tue 23 Sep 2025 12:40:19 PM MDT)
+==> Checking runtime dependencies...
+==> Checking buildtime dependencies...
+==> Retrieving sources...
+  -> Found simple_term_menu-1.6.6.tar.gz
+==> Validating source files with sha256sums...
+    simple_term_menu-1.6.6.tar.gz ... Passed
+==> Removing existing $srcdir/ directory...
+==> Extracting sources...
+  -> Extracting simple_term_menu-1.6.6.tar.gz with bsdtar
+==> Starting pkgver()...
+==> Sources are ready.
+==> Making package: python-simple-term-menu 1.6.6-3 (Tue 23 Sep 2025 12:40:20 PM MDT)
+==> Checking runtime dependencies...
+==> Checking buildtime dependencies...
+==> WARNING: Using existing $srcdir/ tree
+==> Starting pkgver()...
+==> Starting build()...
+Traceback (most recent call last):
+  File "/home/drew/.cache/yay/python-simple-term-menu/src/simple_term_menu-1.6.6/setup.py", line 7, in <module>
+    from setuptools import Command, setup
+ModuleNotFoundError: No module named 'setuptools'
+==> ERROR: A failure occurred in build().
+    Aborting...
+ -> error making: python-simple-term-menu-exit status 4
+ -> Failed to install the following packages. Manual intervention is required:
+python-simple-term-menu - exit status 4
+```
+
 
 # Setup
 
