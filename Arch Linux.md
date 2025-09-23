@@ -240,3 +240,13 @@ Add this line:
 ```conf
 QT_QPA_PLATFORMTHEME=qt6ct
 ```
+
+## Troubleshooting
+
+#### Unable to Boot Into Arch
+
+- Boot into BIOS Menu
+  - On Dell, press `F12` when logo appears, and when presented with the menu, select `BIOS Setup` option
+  - On Thinkpad, press `Enter` when logo appears
+- Under `System Configuration > SATA Operation`, verify that SATA Controller mode is set to `AHCI` instead of something else (like `RAID`)
+    - https://bbs.archlinux.org/viewtopic.php?pid=1839451#p1839451
