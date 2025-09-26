@@ -42,3 +42,9 @@ Remove all user-specific generations (i.e., `home-manager` profiles)
 ```console
 nix-collect-garbage -d
 ```
+
+# Rebuild
+
+To ensure that the previous generations no longer display in the boot loader menu when rebooting, run either: `nix-switch` or `nix-boot` (utility functions for running `nixos-rebuild --switch` or `nixos-rebuild boot`)
+
+[Reference](https://discourse.nixos.org/t/why-doesnt-nix-collect-garbage-remove-old-generations-from-efi-menu/17592/2?u=drew-daniels)
