@@ -80,7 +80,6 @@ ModuleNotFoundError: No module named 'setuptools'
 python-simple-term-menu - exit status 4
 ```
 
-
 # Setup
 
 Install dotfiles dependencies:
@@ -249,4 +248,20 @@ QT_QPA_PLATFORMTHEME=qt6ct
   - On Dell, press `F12` when logo appears, and when presented with the menu, select `BIOS Setup` option
   - On Thinkpad, press `Enter` when logo appears
 - Under `System Configuration > SATA Operation`, verify that SATA Controller mode is set to `AHCI` instead of something else (like `RAID`)
-    - https://bbs.archlinux.org/viewtopic.php?pid=1839451#p1839451
+  - https://bbs.archlinux.org/viewtopic.php?pid=1839451#p1839451
+
+## `joplin-desktop`
+
+NOTE: Installing manually since the AUR package doesn't appear to work
+
+https://joplinapp.org/help/install/#desktop-applications
+
+```bash
+wget -O - https://raw.githubusercontent.com/laurent22/joplin/dev/Joplin_install_and_update.sh | bash
+
+sudo mv ~/.joplin/Joplin.AppImage /usr/bin/joplin-desktop
+
+rm -rf ~/.joplin
+```
+
+> > > > > > > 5bc9160 (add instructions on installing joplin-desktop on arch)
