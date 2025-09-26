@@ -141,3 +141,15 @@ curl -JLO https://get.bzl.io/darwin_amd64/bzl
 chmod +x bzl
 mv bzl /usr/local/bin/
 ```
+
+## `groovy-language-server` installation
+
+- [ ] Automate this step
+
+https://github.com/GroovyLanguageServer/groovy-language-server?tab=readme-ov-file#build
+
+```zsh
+cd ~/projects/groovy-language-server
+
+./gradlew build
+```
