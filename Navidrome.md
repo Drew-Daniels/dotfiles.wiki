@@ -17,8 +17,8 @@ sudo rm -rf /mnt/usb-drive/**/._*
 # Syncing to PikaPods
 
 ```bash
-rclone copy --verbose --progress --exclude='.**' /run/media/MusicSSD/ pikapods-navidrome:music/
+rclone copy --verbose --progress --exclude='.**' /run/media/drew/MusicSSD/ pikapods-navidrome:music/
 
 # NOTE: 'sync' deletes any files in 'target' not in 'source'
-# rclone sync --verbose --progress --exclude='.**' /run/media/MusicSSD/ pikapods-navidrome:music/
+# rclone sync --verbose --progress --exclude='.**' /run/media/drew/MusicSSD/ pikapods-navidrome:music/
 ```
