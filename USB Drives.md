@@ -60,3 +60,16 @@ Example of formatting a USB partition, and giving it a persistent label of `SAND
 sudo mkfs.fat -F 32 /dev/sda1 -n 'SANDISK-USB'
 ```
 
+# Changing Device Label
+
+Unmount the device:
+
+```bash
+udisksctl unmount -b /dev/sdb1
+```
+
+Update the label (assuming device is formatted as `exFAT`)
+
+```bash
+sudo tune.exfat -L 'MusicSSD' /dev/sdb
+```
