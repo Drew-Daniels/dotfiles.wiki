@@ -6,6 +6,12 @@ Locate the block device:
 lsblk
 ```
 
+Optionally list the FileSystem Type (`exfat`, `vfat`, `ext4`, etc.) by adding the `-f` flag:
+
+```bash
+lsblk -f
+```
+
 Create the mount directory:
 
 ```bash
