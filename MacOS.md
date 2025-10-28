@@ -153,3 +153,11 @@ cd ~/projects/groovy-language-server
 
 ./gradlew build
 ```
+
+## `ostui` installation
+
+https://pkg.go.dev/ser1.net/ostui#section-readme
+
+```bash
+go install ser1.net/ostui@latest
+```
