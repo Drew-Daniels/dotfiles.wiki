@@ -156,8 +156,13 @@ cd ~/projects/groovy-language-server
 
 ## `ostui` installation
 
-https://pkg.go.dev/ser1.net/ostui#section-readme
+https://pkg.go.dev/ser1.net/ostui#readme-installation
+
+- [ ] Wait until fix for https://todo.sr.ht/~ser/ostui/4 is implemented
 
 ```bash
-go install ser1.net/ostui@latest
+curl -LO https://downloads.ser1.net/software/ostui/ostui_darwin_arm64_latest.gz
+gunzip ostui_darwin_arm64_latest.gz
+chmod +x ostui_darwin_arm64_latest
+sudo mv ostui_darwin_arm64_latest /usr/local/bin/ostui
 ```
