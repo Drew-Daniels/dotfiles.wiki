@@ -1,14 +1,7 @@
 # Theme
 
-Create `~/.config/alacritty/theme.toml` with the following content:
+To initialize `alacritty` config, run the following, to create a symlink from the dark/light alacritty config (`"$XDG_CONFIG_HOME/alacritty/alacritty.(dark|light).toml"`) and the default alacritty config path path (`"$XDG_CONFIG_HOME/alacritty/alacritty.toml"`).
 
-```toml
-[general]
-# https://github.com/alacritty/alacritty/issues/5999
-import = [
-  # "themes/themes/catppuccin_latte.toml"
-  "themes/themes/gruvbox_dark.toml",
-]
+```bash
+toggle-theme <dark|light>
 ```
-
-> NOTE: This is done so that I can easily modify my Alacritty theme frequently without this causing git to see this file has been updated.
