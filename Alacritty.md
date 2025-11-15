@@ -6,7 +6,7 @@ Create `~/.config/alacritty/theme.toml` with the following content:
 [general]
 # https://github.com/alacritty/alacritty/issues/5999
 import = [
-  # "themes/themes/gruvbox_light.toml"
+  # "themes/themes/catppuccin_latte.toml"
   "themes/themes/gruvbox_dark.toml",
 ]
 ```
