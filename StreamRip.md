@@ -12,6 +12,10 @@ Update the following settings in the automatically created config file
 
 ```bash
 nvim ~/.config/streamrip/config.toml
+
+# OR, on Mac
+nvim ~/Library/Application Support/streamrip/config.toml
+
 ```
 
 ```yml
