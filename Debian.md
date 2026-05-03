@@ -13,13 +13,21 @@ exit
 # Restart computer so it picks up these changes.
 systemctl reboot
 ```
-Download and install dotfiles, and all dev environment dependencies:
+Install chezmoi and git:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://codeberg.org/drewdaniels/dotfiles/raw/branch/main/debian-install.sh)"
+sudo apt install -y git curl
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
+```
 
+Download and install dotfiles. The pre-hook bootstraps Homebrew/mise/Python/Ansible, then an Ansible playbook installs all packages and dev environment dependencies:
+
+```bash
+chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
 systemctl reboot
 ```
+
+Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/debian.yml`.
 
 # Maintenance
 

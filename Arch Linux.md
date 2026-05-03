@@ -88,30 +88,18 @@ Install dotfiles dependencies:
 sudo pacman -S git chezmoi
 ```
 
-Download and install dotfiles:
+Download and install dotfiles. The pre-hook bootstraps mise/Python/Ansible, then an Ansible playbook installs all official repo packages, AUR packages (via yay), rustup, mise runtimes, and dev tools:
 
 ```bash
 chezmoi init Drew-Daniels/dotfiles --apply
 ```
 
-> NOTE: This will install all Arch Repository packages listed in `~/.local/share/chezmoi/.chezmoidata/archpackages.jsonc`
+Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/archlinux.yml`.
 
 Initialize the `man-db` database:
 
 ```bash
 sudo mandb
-```
-
-Set default `rust` toolchain:
-
-```bash
-rustup default stable
-```
-
-Install `mise`-managed runtimes:
-
-```bash
-mise install
 ```
 
 Update `npm`:
@@ -126,39 +114,11 @@ Update `pip`:
 pip install --upgrade pip
 ```
 
-Initialize `yay` database, and also allow automatic upgrades of development dependencies:
+Initialize `yay` database, and allow automatic upgrades of development dependencies:
 
 ```bash
 yay -Y --gendb
 yay -Syu --devel
-```
-
-Install AUR packages using `yay`, and initialize:
-
-[yay](https://github.com/Jguer/yay)
-
-```bash
-yay "1password"
-yay "1password-cli"
-yay "git-credential-oauth"
-yay "swayr"
-yay "swayrbar"
-# TODO: Look into maintaining this package? Currently doesn't build, but would be nice to be able to use subsonic with mopidy
-# yay "mopidy-subidy"
-yay "mullvad-vpn-bin"
-yay "terraform-ls"
-yay "clojure-lsp-bin"
-yay "resticprofile"
-yay "cljfmt"
-yay "golines"
-yay "sway-audio-idle-inhibit"
-yay "docker-desktop" # choose 'qemu-full' when prompted
-yay "trezor-suite-appimage"
-yay "newsraft"
-yay "jdtls"
-yay "tidal-hifi-bin"
-yay "codelldb-bin"
-yay "electrum-ltc-appimage"
 ```
 
 > NOTE: If I want to make development package updates permanently enabled (i.e., yay and yay -Syu will always check dev packages for updates): `yay -Y --devel --save`

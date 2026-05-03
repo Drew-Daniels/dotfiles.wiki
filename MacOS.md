@@ -16,16 +16,22 @@ Sign into the App Store using personal Apple account - since I'll need to be aut
 - Installs `chezmoi` binary
 - Clones dotfiles into `~/.local/share/chezmoi`
 - Runs `read-source-state.pre` hook, which:
-  - Creates expected directories (`~/projects` and `/usr/local/bin`)
-  - Clones local repositories (`jg`, `friendly-snippets`, ...)
-  - Installs `brew` (only on MacOS) and adds it to `PATH`
-- Runs scripts:
-  - `run_once_01-install-primary-deps.sh` - Installs the most important dependencies, that should be installed before anything else, since unnecessary deps can be installed if these are installed along with everything else (`mise`, `lua v5.1.5`, etc.)
-  - `run_once_02-install-secondary-deps.sh` - Installs the rest of the dependencies managed with `brew`/`apt` respectively
-  - `run_once_03-install-secrets.sh` - Uses `op` to export secrets to `~/.env`
-  - NOTE: The numerical values are used so that these run in an expected order. That is, `chezmoi` runs scripts in alphabetical order.
+  - Creates expected directories (`~/projects`, `/usr/local/bin`, `~/.config/mpd/playlists`, `~/.mpd`)
+  - Installs Homebrew (macOS only) and adds it to `PATH`
+  - Installs `mise` via Homebrew
+  - Installs Python via `mise use --global python@latest`
+  - Installs Ansible via `pip install --user ansible`
+- Runs `run_once_after_01-ansible.sh.tmpl`, which invokes `ansible-playbook` to:
+  - Install all Homebrew taps, brews, casks, and Mac App Store apps (split by home/work machine)
+  - Install 1Password Desktop and CLI
+  - Install rustup, Lua 5.1, luarocks, and Postgres.app
+  - Install debug adapters (codelldb, vscode-js-debug, vscode-chrome-debug, lemminx)
+  - Fetch newsboat/newsraft feed URLs from 1Password
+- Runs `run_once_after_05-install-git-hooks.sh.tmpl` to install gitleaks pre-commit hook
 - Reads source state, target state, and begins applying changes to target
-- After `apply` completes, runs the `apply.post` hook which removes the `chezmoi` binary installed into `/usr/local/bin` (MacOS only)
+- After `apply` completes, runs the `apply.post` hook which removes the `chezmoi` binary installed into `/usr/local/bin` (macOS only)
+
+Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/darwin.yml`.
 
 ### Command
 
