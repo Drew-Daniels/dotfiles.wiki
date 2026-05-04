@@ -63,7 +63,7 @@ Follow the [NixOS guide](NixOS) (uses nix config, not Ansible).
 `chezmoi init --apply` triggers a bootstrap chain:
 
 1. **Pre-hook** installs Homebrew (macOS), mise, Python, and Ansible
-2. **Ansible playbook** installs all packages, dev tools, debug adapters, and feeds
+2. **Ansible playbook** installs all packages, dev tools, and debug adapters
 3. **chezmoi** applies dotfiles (templates, encryption, symlinks)
 
 See [Ansible](Ansible) for architecture details, role descriptions, and how to add packages.

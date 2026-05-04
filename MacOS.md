@@ -26,7 +26,6 @@ Sign into the App Store using personal Apple account - since I'll need to be aut
   - Install 1Password Desktop and CLI
   - Install rustup, Lua 5.1, luarocks, and Postgres.app
   - Install debug adapters (codelldb, vscode-js-debug, vscode-chrome-debug, lemminx)
-  - Fetch newsraft feed URLs from 1Password
 - Runs `run_once_after_05-install-git-hooks.sh.tmpl` to install gitleaks pre-commit hook
 - Reads source state, target state, and begins applying changes to target
 - After `apply` completes, runs the `apply.post` hook which removes the `chezmoi` binary installed into `/usr/local/bin` (macOS only)
