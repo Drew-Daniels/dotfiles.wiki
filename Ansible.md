@@ -77,7 +77,7 @@ ansible/
     debug_adapters/
       tasks/main.yml              # codelldb, vscode-js-debug, chrome-debug, lemminx
     feeds/
-      tasks/main.yml              # newsboat/newsraft URLs from 1Password
+      tasks/main.yml              # newsraft feed URLs from 1Password
 ```
 
 ## Roles
@@ -91,7 +91,7 @@ ansible/
 | `desktop_apps` | Apps requiring special repo setup: Docker, fish shell, Signal, Mullvad, librewolf, Zulip, Proton Mail, AWS CLI, brightnessctl, strawberry, tidal-dl-ng, beets, etc. Version-aware where applicable. |
 | `build_from_source` | Software built from source: alacritty, waybar, bat-extras, yazi (cargo), cmusfm, electrum (with GPG verification). |
 | `debug_adapters` | Neovim DAP adapters: codelldb, vscode-js-debug, vscode-chrome-debug, lemminx. |
-| `feeds` | Fetches newsboat/newsraft feed URLs from 1Password. |
+| `feeds` | Fetches newsraft feed URLs from 1Password. |
 
 ## Platform Coverage
 
