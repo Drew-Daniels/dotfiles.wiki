@@ -5,7 +5,7 @@ Bootstrapping is split between chezmoi and Ansible.
 **Chezmoi owns files. Ansible owns system state.**
 
 - Chezmoi: template, encrypt, and deploy dotfiles to `$HOME`
-- Ansible: install packages, configure system services, download tools from GitHub releases
+- Ansible: install and upgrade packages, configure system services, download tools from GitHub releases
 
 ## Bootstrap Flow
 
@@ -40,7 +40,7 @@ ansible/
   inventory/
     localhost.yml
   group_vars/
-    all.yml                       # Shared vars (lua_version, luarocks_version)
+    all.yml                       # Shared vars (lua_version, luarocks_version, github_api_headers)
   roles/
     packages/
       tasks/
@@ -86,9 +86,9 @@ ansible/
 |------|-------------|
 | `packages` | OS package managers: Homebrew, pacman, apt, dnf. Includes COPR repos on Fedora and AUR via yay on Arch. |
 | `password_manager` | 1Password Desktop + CLI installation (macOS via brew, Debian via apt with GPG/debsig setup). |
-| `dev_tools` | rustup, mise + `mise install`, Lua 5.1 from source, luarocks from source, Postgres.app on macOS. |
-| `github_releases` | Tools downloaded from GitHub releases (ripgrep, delta, fzf, fd, bat, neovim, tmux, nerd fonts, yq, ImageMagick, restic, gitleaks, typos-lsp, lua-language-server, marksman, clangd, etc.). Debian and Fedora only - macOS gets these through Homebrew. |
-| `desktop_apps` | Apps requiring special repo setup: Docker, fish shell, Signal, Mullvad, librewolf, Zulip, Proton Mail, AWS CLI, brightnessctl, strawberry, etc. |
+| `dev_tools` | rustup (install + update), cargo package updates, mise + `mise install`, Lua 5.1 from source, luarocks from source, Postgres.app on macOS. |
+| `github_releases` | Tools installed and upgraded from GitHub releases (chezmoi with cosign verification, ripgrep, delta, fzf, fd, bat, neovim, tmux, nerd fonts, yq, ImageMagick, restic, gitleaks, typos-lsp, lua-language-server, marksman, clangd, etc.). Each task compares the installed version against the latest release and skips if current. Debian and Fedora only - macOS gets these through Homebrew. |
+| `desktop_apps` | Apps requiring special repo setup: Docker, fish shell, Signal, Mullvad, librewolf, Zulip, Proton Mail, AWS CLI, brightnessctl, strawberry, tidal-dl-ng, beets, etc. Version-aware where applicable. |
 | `build_from_source` | Software built from source: alacritty, waybar, bat-extras, yazi (cargo), cmusfm, electrum (with GPG verification). |
 | `debug_adapters` | Neovim DAP adapters: codelldb, vscode-js-debug, vscode-chrome-debug, lemminx. |
 | `feeds` | Fetches newsboat/newsraft feed URLs from 1Password. |
@@ -115,24 +115,22 @@ To add a new package, edit the vars file for the target OS:
 
 For tools from GitHub releases, add a new task block in `ansible/roles/github_releases/tasks/debian.yml` or `fedora.yml`.
 
-## Old Scripts
+## Upgrading
 
-The pre-migration chezmoi scripts are preserved in `~/.local/share/chezmoi/.old/` for reference:
+Ansible handles both initial install and upgrades. Run the playbook to bring everything up to date:
 
-- `run_once_after_01-install-primary-packages.sh.tmpl` through `09`
-- `.pre-source-read.sh`, `.install-directories.sh`, `.install-package-manager.sh`, `.install-password-manager.sh`
-- `macos-install.sh.tmpl`, `debian-install.sh.tmpl`, `archlinux-install.sh.tmpl`, `qubesos-install.sh.tmpl`
-- `packages.yaml`, `archpackages.jsonc`
+```bash
+ansible-playbook ~/.local/share/chezmoi/ansible/playbook.yml
+```
 
-`utils.sh` is still present at the repo root because `debian-upgrade.sh` and `qubesos-upgrade.sh` (manual upgrade scripts) still source it.
+To upgrade only specific roles:
 
-## Reverting
+```bash
+ansible-playbook ~/.local/share/chezmoi/ansible/playbook.yml --tags github_releases
+ansible-playbook ~/.local/share/chezmoi/ansible/playbook.yml --tags packages
+```
 
-To revert to the old chezmoi-only approach:
+Each tool in `github_releases` checks its installed version against the latest GitHub release and skips if already current. Set `GITHUB_DOTFILES_INSTALL_UPDATE_TOKEN` to avoid API rate limits.
 
-1. Move everything from `.old/` back to its original location
-2. Remove `ansible/` directory
-3. Remove `run_once_after_01-ansible.sh.tmpl`
-4. Replace `.pre-source-read.sh` with the old version from `.old/`
+Arch Linux upgrades are not covered by Ansible - use `archlinux-upgrade.sh` (`pacman -Syu`).
 
-The `.chezmoi.toml.tmpl` hook path (`.pre-source-read.sh`) doesn't need to change since both versions use the same filename.
