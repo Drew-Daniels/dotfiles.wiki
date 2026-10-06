@@ -7,14 +7,14 @@ Dotfiles and first-run setup are managed by [chezmoi](https://www.chezmoi.io/). 
 ### macOS
 
 1. Sign into the App Store.
-2. Make sure GitHub access is ready if private external repos should clone on the first run.
+2. Make sure `git ls-remote https://github.com/Drew-Daniels/books.git` works if private external repos should clone on the first run.
 3. Run:
 
 ```bash
 sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/Drew-Daniels/dotfiles.git
 ```
 
-If external private repos are not ready yet:
+If that check fails, apply once without externals, authenticate GitHub, then apply again:
 
 ```bash
 sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply --exclude=externals https://github.com/Drew-Daniels/dotfiles.git

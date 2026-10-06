@@ -5,7 +5,7 @@ Administrator privileges are required for Homebrew, Lua installation, and cleanu
 ## Before Running Chezmoi
 
 1. Sign into the App Store with the personal Apple account so `mas` can install App Store apps.
-2. Make sure GitHub access is available if external private repos should clone on the first run.
+2. Make sure `git ls-remote https://github.com/Drew-Daniels/books.git` works if private external repos should clone on the first run.
 3. Be ready for password prompts from Homebrew, Lua, and post-apply cleanup.
 
 ## Download and Install Dotfiles
@@ -14,7 +14,7 @@ Administrator privileges are required for Homebrew, Lua installation, and cleanu
 sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/Drew-Daniels/dotfiles.git
 ```
 
-If external private repos are not ready yet:
+If that check fails, apply once without externals, authenticate GitHub, then apply again:
 
 ```zsh
 sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply --exclude=externals https://github.com/Drew-Daniels/dotfiles.git
