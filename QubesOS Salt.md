@@ -213,7 +213,7 @@ Some things can't or shouldn't be automated via Salt:
 - **i3 in dom0** - `qubes-dom0-update i3 i3-settings-qubes` could be Salt, but the initial config generation is interactive
 - **Clipboard shortcuts** - GUI-only setting in Qube Manager
 
-## Relationship to Ansible
+## Relationship to Chezmoi
 
 ```
 dom0 (Salt)
@@ -222,22 +222,21 @@ dom0 (Salt)
   +-- manages template VM packages (dnf, COPR, cosign, chezmoi)
   |
   v
-personal AppVM (Ansible via chezmoi)
+personal AppVM (chezmoi hooks)
   |
   +-- manages user-level software (rustup, cargo crates, LSPs)
   +-- manages dotfile-adjacent tools (debug adapters, feeds)
   +-- manages dotfiles (chezmoi's core job)
 ```
 
-Salt handles the infrastructure layer (qubes + template contents). Ansible handles the user layer (everything in `$HOME` inside the personal AppVM). They don't overlap.
+Salt handles the infrastructure layer (qubes + template contents). Chezmoi handles the user layer (everything in `$HOME` inside the personal AppVM). They don't overlap.
 
 ## File layout in dotfiles repo
 
-Salt states live alongside the Ansible files in the chezmoi source dir:
+Salt states live in the chezmoi source dir:
 
 ```
 ~/.local/share/chezmoi/
-  ansible/          # runs inside personal AppVM
   salt/             # copied to /srv/salt in dom0
     qubes/
       personal-template.sls

@@ -88,13 +88,13 @@ Install dotfiles dependencies:
 sudo pacman -S git chezmoi
 ```
 
-Download and install dotfiles. The pre-hook bootstraps mise/Python/Ansible, then an Ansible playbook installs all official repo packages, AUR packages (via yay), rustup, mise runtimes, and dev tools:
+Download and install dotfiles. Chezmoi hooks install official repo packages, AUR packages via `yay` when available, rustup, mise runtimes, and dev tools:
 
 ```bash
-chezmoi init Drew-Daniels/dotfiles --apply
+chezmoi init https://github.com/Drew-Daniels/dotfiles.git --apply
 ```
 
-Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/archlinux.yml`.
+Package lists are defined in `~/.local/share/chezmoi/.chezmoidata/archpackages.jsonc`.
 
 Initialize the `man-db` database:
 

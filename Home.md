@@ -1,20 +1,27 @@
 # Dotfiles
 
-Dotfiles are managed by [chezmoi](https://www.chezmoi.io/). System bootstrapping (package installation, dev tool setup) is handled by [Ansible](Ansible), invoked automatically by chezmoi on first apply.
+Dotfiles and first-run setup are managed by [chezmoi](https://www.chezmoi.io/). Package installation and dev tool setup are handled by chezmoi hooks and run-once scripts.
 
 ## New Machine Setup
 
 ### macOS
 
-1. Sign into the App Store (required for MAS app installs)
-2. Run:
+1. Sign into the App Store.
+2. Make sure GitHub access is ready if private external repos should clone on the first run.
+3. Run:
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/Drew-Daniels/dotfiles.git
 ```
 
-3. Complete [manual post-install steps](MacOS) (age keygen, rcmd, XCode, etc.)
+If external private repos are not ready yet:
+
+```bash
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply --exclude=externals https://github.com/Drew-Daniels/dotfiles.git
+chezmoi apply
+```
+
+4. Complete [manual post-install steps](MacOS).
 
 ### Debian
 
@@ -23,8 +30,7 @@ chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
 
 ```bash
 sudo apt install -y git curl
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/Drew-Daniels/dotfiles.git
 systemctl reboot
 ```
 
@@ -34,7 +40,7 @@ systemctl reboot
 
 ```bash
 sudo pacman -S git chezmoi
-chezmoi init Drew-Daniels/dotfiles --apply
+chezmoi init https://github.com/Drew-Daniels/dotfiles.git --apply
 ```
 
 2. Complete [manual post-install steps](Arch-Linux) (mandb, yay init, Wayland, etc.)
@@ -45,34 +51,35 @@ chezmoi init Drew-Daniels/dotfiles --apply
 2. From personal AppVM:
 
 ```bash
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+chezmoi init https://github.com/Drew-Daniels/dotfiles.git --apply
 ```
 
 3. Complete [manual post-install steps](QubesOS) (electrum-ltc, Whonix, Monero, i3)
 
 ### FreeBSD
 
-Follow the [manual setup guide](FreeBSD) (no Ansible automation).
+Follow the [manual setup guide](FreeBSD).
 
 ### NixOS
 
-Follow the [NixOS guide](NixOS) (uses nix config, not Ansible).
+Follow the [NixOS guide](NixOS).
 
 ## How It Works
 
 `chezmoi init --apply` triggers a bootstrap chain:
 
-1. **Pre-hook** installs Homebrew (macOS), mise, Python, and Ansible
-2. **Ansible playbook** installs all packages, dev tools, and debug adapters
-3. **chezmoi** applies dotfiles (templates, encryption, symlinks)
+1. **Pre-hook** creates baseline directories and installs the platform package manager.
+2. **chezmoi** applies dotfiles, templates, and externals.
+3. **Run-once scripts** install packages, runtimes, stubs, git hooks, and debug adapters.
+4. **Post-apply hook** removes the temporary `/usr/local/bin/chezmoi` installer binary on macOS.
 
-See [Ansible](Ansible) for architecture details, role descriptions, and how to add packages.
+See [Bootstrap](Bootstrap) for package data, hook order, and update workflow.
 
 ## Reference
 
 | Page | Description |
 |------|-------------|
-| [Ansible](Ansible) | Bootstrap architecture, roles, package lists, how to add/test |
+| [Bootstrap](Bootstrap) | Hook order, package lists, update workflow |
 | [QubesOS Salt](QubesOS-Salt) | Salt states for template VM and qube setup |
 | [Secrets](Secrets) | Secret export workflow (1Password, mise, fish) |
 | [Restic](Restic) | Backup strategy (S3) |

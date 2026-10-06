@@ -17,23 +17,22 @@ Install chezmoi and git:
 
 ```bash
 sudo apt install -y git curl
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- -b /usr/local/bin
 ```
 
-Download and install dotfiles. The pre-hook bootstraps Homebrew/mise/Python/Ansible, then an Ansible playbook installs all packages and dev environment dependencies:
+Download and install dotfiles. Chezmoi hooks install packages and dev environment dependencies:
 
 ```bash
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+chezmoi init https://github.com/Drew-Daniels/dotfiles.git --apply
 systemctl reboot
 ```
 
-Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/debian.yml`.
+Package lists are defined in `~/.local/share/chezmoi/.chezmoidata/packages.yaml`.
 
 # Maintenance
 
-Some packages have to be manually updated outside of package managers like, `apt`. To update them run:
+Apply package data changes with:
 
 ```bash
-chezmoi cd
-./.debian-upgrade.sh
+chezmoi apply
 ```

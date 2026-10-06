@@ -246,13 +246,13 @@ Follow the rest of these steps: https://www.whonix.org/wiki/Monero_Wallet_Isolat
 
 ### `chezmoi`-managed dotfiles initialization
 
-The Ansible playbook installs cargo crates (starship, jless, cargo-update, mergiraf), LSPs (typos-lsp, marksman, lua-language-server, stylua), npm packages (cssmodules-language-server), and desktop apps (dbeaver):
+Chezmoi hooks install cargo crates, LSPs, npm packages, and desktop apps:
 
 ```bash
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+chezmoi init https://github.com/Drew-Daniels/dotfiles.git --apply
 ```
 
-Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/fedora.yml`.
+Package lists are defined in `~/.local/share/chezmoi/.chezmoidata/packages.yaml`.
 
 ### Manual installs
 

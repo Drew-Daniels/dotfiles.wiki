@@ -1,49 +1,42 @@
-# TODO
-- [ ] Configure [commitlint](https://commitlint.js.org/) so that in every git repository I use, a git hook is run that ensures convention commit messages are used
-
 # User Setup
 
-NOTE: Will need Administrator privileges to use `root` permission
+Administrator privileges are required for Homebrew, Lua installation, and cleanup of the temporary `chezmoi` binary.
 
-## App Store
+## Before Running Chezmoi
 
-Sign into the App Store using personal Apple account - since I'll need to be authenticated for `brew bundle` to download MAS apps
+1. Sign into the App Store with the personal Apple account so `mas` can install App Store apps.
+2. Make sure GitHub access is available if external private repos should clone on the first run.
+3. Be ready for password prompts from Homebrew, Lua, and post-apply cleanup.
 
 ## Download and Install Dotfiles
 
-### Process Notes
-
-- Installs `chezmoi` binary
-- Clones dotfiles into `~/.local/share/chezmoi`
-- Runs `read-source-state.pre` hook, which:
-  - Creates expected directories (`~/projects`, `/usr/local/bin`, `~/.config/mpd/playlists`, `~/.mpd`)
-  - Installs Homebrew (macOS only) and adds it to `PATH`
-  - Installs `mise` via Homebrew
-  - Installs Python via `mise use --global python@latest`
-  - Installs Ansible via `pip install --user ansible`
-- Runs `run_once_after_01-ansible.sh.tmpl`, which invokes `ansible-playbook` to:
-  - Install all Homebrew taps, brews, casks, and Mac App Store apps (split by home/work machine)
-  - Install 1Password Desktop and CLI
-  - Install rustup, Lua 5.1, luarocks, and Postgres.app
-  - Install debug adapters (codelldb, vscode-js-debug, vscode-chrome-debug, lemminx)
-- Runs `run_once_after_05-install-git-hooks.sh.tmpl` to install gitleaks pre-commit hook
-- Reads source state, target state, and begins applying changes to target
-- After `apply` completes, runs the `apply.post` hook which removes the `chezmoi` binary installed into `/usr/local/bin` (macOS only)
-
-Package lists are defined in `~/.local/share/chezmoi/ansible/roles/packages/vars/darwin.yml`.
-
-### Command
-
 ```zsh
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
-# chezmoi init https://codeberg.org/drewdaniels/dotfiles.git --apply
-chezmoi init https://github.com/Drew-Daniels/dotfiles --apply
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/Drew-Daniels/dotfiles.git
 ```
 
-NOTE: I stopped using Codeberg to host my dotfiles because of this issue, where lockfiles can get stuck in a broken state, and there isn't a way to remove these in an automated way. The only way to fix them is to contact Codeberg admin to clear the lock on the remote.
+If external private repos are not ready yet:
 
-https://codeberg.org/Codeberg/Community/issues/1474
-https://codeberg.org/forgejo/forgejo/issues/1946
+```zsh
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply --exclude=externals https://github.com/Drew-Daniels/dotfiles.git
+chezmoi apply
+```
+
+## What The First Apply Does
+
+- Installs a temporary `chezmoi` binary.
+- Clones dotfiles into `~/.local/share/chezmoi`.
+- Creates expected directories.
+- Installs Homebrew and loads `/opt/homebrew/bin` into `PATH`.
+- Runs `mise install`.
+- Installs or updates rustup.
+- Builds Lua 5.1.5 and luarocks if needed.
+- Installs Homebrew taps, formulae, casks, and Mac App Store apps from `~/.local/share/chezmoi/.chezmoidata/packages.yaml`.
+- Trusts `homebrew-zathura/zathura` and installs zathura from that tap.
+- Installs debug adapters for Neovim.
+- Installs git hooks.
+- Removes the temporary `/usr/local/bin/chezmoi` binary after Homebrew's `chezmoi` is installed.
+
+Package data is documented in [Bootstrap](Bootstrap).
 
 ## `iterm2` Configuration
 
